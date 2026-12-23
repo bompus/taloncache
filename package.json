@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "check": "bun scripts/git-env.ts bun run check:steps",
-    "check:steps": "bun fmt --no-script --check && oxlint --deny-warnings . && bun --check --tsconfig-override tsconfig.json && bun test test/visuals.test.ts"
+    "check:steps": "bun fmt --no-script --check && oxlint --deny-warnings . && bun --check --tsconfig-override tsconfig.json && bun test"
   },
   "devDependencies": {
     "@types/bun": "1.5.0",

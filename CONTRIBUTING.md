@@ -1,0 +1,37 @@
+# Contributing to TalonCache
+
+Bug reports and pull requests are welcome. For a larger change, such as a new algorithm, open an issue first so
+that we can agree on the scope.
+
+## Setup
+
+You need [Bun](https://bun.sh) 1.4.4 or later.
+
+```sh
+bun install --frozen-lockfile
+bun run check
+```
+
+`bun run check` runs, in this order:
+
+1. `bun fmt --no-script --check`: the format. `bun fmt --no-script` fixes it.
+2. `oxlint --deny-warnings .`: lint rules that know the types.
+3. `bun --check --tsconfig-override tsconfig.json`: the types.
+4. `bun test`: the tests. `bun test test/<name>.test.ts` runs one file.
+
+## Pull requests
+
+- Keep a change to one topic. A bug fix has a test that fails before the fix.
+- TalonCache has no dependencies, and that stays so.
+- Each cache is a class in a file of its own, so an application ships only the one it imports.
+- Write an algorithm from its paper or description. Do not copy or adapt another package's code, whatever its
+  license, and name your sources in the pull request.
+- A claim about hits, speed or memory comes with the measurement and how to repeat it.
+- A change that users will notice gets a line under `Unreleased` in [CHANGELOG.md](CHANGELOG.md).
+- Never commit credentials, customer data, or the names or paths of private projects.
+
+The maintainer lands pull requests, and your commits keep you as their author.
+
+## Conduct
+
+Participation is covered by the [Code of Conduct](CODE_OF_CONDUCT.md).
