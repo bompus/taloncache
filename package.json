@@ -48,7 +48,8 @@
   "scripts": {
     "check": "bun scripts/git-env.ts bun run check:steps",
     "check:steps": "bun fmt --no-script --check && oxlint --deny-warnings . && bun --check --tsconfig-override tsconfig.json && bun test",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepack": "bun run build"
   },
   "devDependencies": {
     "@types/bun": "1.5.0",

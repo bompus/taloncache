@@ -17,8 +17,9 @@ function run(cwd: string, ...command: string[]): string {
 
 beforeAll(() => {
   folder = mkdtempSync(join(tmpdir(), "taloncache-"));
-  run(root, process.execPath, "run", "build");
-  run(root, process.execPath, "pm", "pack", "--ignore-scripts", "--destination", folder);
+  // Packing must build: without that, a fresh clone would give a package without code.
+  rmSync(join(root, "dist"), { recursive: true, force: true });
+  run(root, process.execPath, "pm", "pack", "--destination", folder);
   const installed = join(folder, "node_modules", "taloncache");
   mkdirSync(installed, { recursive: true });
   run(folder, "tar", "-xzf", "taloncache-0.0.0.tgz", "-C", installed, "--strip-components=1");

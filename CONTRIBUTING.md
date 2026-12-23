@@ -5,7 +5,7 @@ that we can agree on the scope.
 
 ## Setup
 
-You need [Bun](https://bun.sh) 1.4.4 or later.
+You need [Bun](https://bun.sh) 1.4.4 or later, and [Node.js](https://nodejs.org) for the test of the built package.
 
 ```sh
 bun install --frozen-lockfile
