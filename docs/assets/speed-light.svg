@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="308" viewBox="0 0 760 308" role="img" aria-labelledby="speed-light-title speed-light-desc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="speed-light-title">Requests per second in Node.js, with an entry limit</title><desc id="speed-light-desc">Million requests per second, one at a time: SieveCache 16.3, LruCache 14.1, TalonCache 9.6, @httpx/sieve 16.7, @neophi/sieve-cache 16.7, lru-cache 11.1, s3-fifo-cache 10.4</desc>
+<rect width="760" height="308" rx="8" fill="#ffffff"/>
+<text x="20" y="30" font-size="16" fill="#1f2328" font-weight="700">Requests per second in Node.js, with an entry limit</text>
+<text x="20" y="50" font-size="12" fill="#59636e">Mean of 10 cases: 5 request logs, 2 cache sizes. 2026-12-23</text>
+<line x1="190" y1="72" x2="190" y2="270" stroke="#d1d9e0"/>
+<text x="180" y="92" font-size="12" fill="#1f2328" text-anchor="end" font-weight="700">SieveCache</text><rect x="190" y="78" width="441" height="19" rx="3" fill="#0f766e"/><text x="637" y="92" font-size="12" fill="#1f2328" font-weight="700">16.3</text>
+<text x="180" y="120" font-size="12" fill="#1f2328" text-anchor="end" font-weight="700">LruCache</text><rect x="190" y="106" width="381" height="19" rx="3" fill="#0f766e"/><text x="577" y="120" font-size="12" fill="#1f2328" font-weight="700">14.1</text>
+<text x="180" y="148" font-size="12" fill="#1f2328" text-anchor="end" font-weight="700">TalonCache</text><rect x="190" y="134" width="259" height="19" rx="3" fill="#0f766e"/><text x="455" y="148" font-size="12" fill="#1f2328" font-weight="700">9.6</text>
+<text x="180" y="176" font-size="12" fill="#59636e" text-anchor="end">@httpx/sieve</text><rect x="190" y="162" width="450" height="19" rx="3" fill="#6e7681"/><text x="646" y="176" font-size="12" fill="#1f2328">16.7</text>
+<text x="180" y="204" font-size="12" fill="#59636e" text-anchor="end">@neophi/sieve-cache</text><rect x="190" y="190" width="450" height="19" rx="3" fill="#6e7681"/><text x="646" y="204" font-size="12" fill="#1f2328">16.7</text>
+<text x="180" y="232" font-size="12" fill="#59636e" text-anchor="end">lru-cache</text><rect x="190" y="218" width="301" height="19" rx="3" fill="#6e7681"/><text x="497" y="232" font-size="12" fill="#1f2328">11.1</text>
+<text x="180" y="260" font-size="12" fill="#59636e" text-anchor="end">s3-fifo-cache</text><rect x="190" y="246" width="280" height="19" rx="3" fill="#6e7681"/><text x="476" y="260" font-size="12" fill="#1f2328">10.4</text>
+<text x="190" y="294" font-size="11" fill="#59636e">Million requests per second, one at a time, higher is better</text>
+</svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="taloncache-banner-dark-title taloncache-banner-dark-desc" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <title id="taloncache-banner-dark-title">TalonCache: Short description of what this project does</title>
-  <desc id="taloncache-banner-dark-desc">TalonCache banner: Short description of what this project does — Feature one, Feature two, Feature three, Zero dependencies.</desc>
+  <title id="taloncache-banner-dark-title">TalonCache: Fast in-memory caches for JavaScript</title>
+  <desc id="taloncache-banner-dark-desc">TalonCache banner: Fast in-memory caches for JavaScript — Evicts by count or size, LRU, SIEVE, Talon, Separate imports, No dependencies.</desc>
   <defs>
     <linearGradient id="taloncache-banner-dark-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#070b18"/>
@@ -12,21 +12,21 @@
       <stop offset="100%" stop-color="#5eead4" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="taloncache-banner-dark-glow-b" cx="10%" cy="92%" r="52%">
-      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#65a30d" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#65a30d" stop-opacity="0"/>
     </radialGradient>
     <pattern id="taloncache-banner-dark-grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
     </pattern>
     <linearGradient id="taloncache-banner-dark-brand" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#5eead4"/>
-      <stop offset="50%" stop-color="#7dd3fc"/>
-      <stop offset="100%" stop-color="#a78bfa"/>
+      <stop offset="50%" stop-color="#a3e635"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
     </linearGradient>
     <linearGradient id="taloncache-banner-dark-mark" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#5eead4"/>
-      <stop offset="55%" stop-color="#7dd3fc"/>
-      <stop offset="100%" stop-color="#a78bfa"/>
+      <stop offset="55%" stop-color="#a3e635"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
     </linearGradient>
   </defs>
   <rect width="1280" height="320" fill="url(#taloncache-banner-dark-bg)"/>
@@ -34,25 +34,25 @@
   <rect width="1280" height="320" fill="url(#taloncache-banner-dark-glow-a)"/>
   <rect width="1280" height="320" fill="url(#taloncache-banner-dark-glow-b)"/>
   <g transform="translate(64, 58)">
-    <g aria-hidden="true" transform="scale(1.1429)">
-      <rect x="6" y="8" width="100" height="22" rx="11" fill="url(#taloncache-banner-dark-mark)" opacity="0.96"/>
-      <rect x="6" y="45" width="76" height="22" rx="11" fill="url(#taloncache-banner-dark-mark)" opacity="0.86"/>
-      <rect x="6" y="82" width="54" height="22" rx="11" fill="url(#taloncache-banner-dark-mark)" opacity="0.76"/>
-      <circle cx="91" cy="93" r="11" fill="url(#taloncache-banner-dark-mark)"/>
+    <g aria-hidden="true" transform="scale(1.0667)" fill="url(#taloncache-banner-dark-mark)">
+      <path d="M50 0 L70 0 L70 12 C104 14 114 62 74 96 C86 72 84 40 60 36 C36 40 34 72 46 96 C6 62 16 14 50 12 Z"/>
+      <rect y="90" width="32" height="28" rx="7" opacity="0.5"/>
+      <rect x="45" y="54" width="30" height="28" rx="7"/>
+      <rect x="88" y="90" width="32" height="28" rx="7" opacity="0.5"/>
     </g>
   </g>
   <g transform="translate(228, 127)">
       <text x="0" y="0" font-size="84" font-weight="800" letter-spacing="-2.27" fill="url(#taloncache-banner-dark-brand)">TalonCache</text>
-      <text x="2" y="51" font-size="34" font-weight="400" fill="#cbd5e1">Short description of what this project does</text>
+      <text x="2" y="51" font-size="34" font-weight="400" fill="#cbd5e1">Fast in-memory caches for JavaScript</text>
   </g>
   <g transform="translate(64, 218)">
-    <rect x="0" y="0" width="166" height="44" rx="22" fill="#11182c" stroke="#64748b" stroke-opacity="0.65" stroke-width="1.4"/>
-    <text x="83" y="29" font-size="20" font-weight="600" fill="#e2e8f0" text-anchor="middle">Feature one</text>
-    <rect x="178" y="0" width="166" height="44" rx="22" fill="#11182c" stroke="#64748b" stroke-opacity="0.65" stroke-width="1.4"/>
-    <text x="261" y="29" font-size="20" font-weight="600" fill="#e2e8f0" text-anchor="middle">Feature two</text>
-    <rect x="356" y="0" width="181" height="44" rx="22" fill="#11182c" stroke="#64748b" stroke-opacity="0.65" stroke-width="1.4"/>
-    <text x="446.5" y="29" font-size="20" font-weight="600" fill="#e2e8f0" text-anchor="middle">Feature three</text>
-    <rect x="549" y="0" width="240" height="44" rx="22" fill="#11182c" stroke="#64748b" stroke-opacity="0.65" stroke-width="1.4"/>
-    <text x="669" y="29" font-size="20" font-weight="600" fill="#e2e8f0" text-anchor="middle">Zero dependencies</text>
+    <rect x="0" y="0" width="285" height="44" rx="22" fill="#11182c" stroke="#64748b" stroke-opacity="0.65" stroke-width="1.4"/>
+    <text x="142.5" y="29" font-size="20" font-weight="600" fill="#e2e8f0" text-anchor="middle">Evicts by count or size</text>
+    <rect x="297" y="0" width="250" height="44" rx="22" fill="#11182c" stroke="#64748b" stroke-opacity="0.65" stroke-width="1.4"/>
+    <text x="422" y="29" font-size="20" font-weight="600" fill="#e2e8f0" text-anchor="middle">LRU, SIEVE, Talon</text>
+    <rect x="559" y="0" width="218" height="44" rx="22" fill="#11182c" stroke="#64748b" stroke-opacity="0.65" stroke-width="1.4"/>
+    <text x="668" y="29" font-size="20" font-weight="600" fill="#e2e8f0" text-anchor="middle">Separate imports</text>
+    <rect x="789" y="0" width="220" height="44" rx="22" fill="#11182c" stroke="#64748b" stroke-opacity="0.65" stroke-width="1.4"/>
+    <text x="899" y="29" font-size="20" font-weight="600" fill="#e2e8f0" text-anchor="middle">No dependencies</text>
   </g>
 </svg>

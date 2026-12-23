@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg?v=1">
-    <img src="docs/assets/banner-light.svg?v=1" alt="TalonCache: Short description of what this project does" width="100%">
+    <img src="docs/assets/banner-light.svg?v=1" alt="TalonCache: Fast in-memory caches for JavaScript" width="100%">
   </picture>
 </h1>
 
@@ -14,34 +14,96 @@
 
 <p align="center">
   <a href="#install">Install</a>&nbsp;·
+  <a href="#which-cache-to-use">Choose a cache</a>&nbsp;·
   <a href="docs/guide.md">Learn how to use it</a>&nbsp;·
-  <a href="https://github.com/bompus/taloncache/issues/new/choose">Report a bug</a>
+  <a href="docs/benchmarks.md">Compare hits and speed</a>
 </p>
 
-<!-- Replace every placeholder, then delete this comment. The standard this file follows:
-https://github.com/bompus/house-rules/blob/main/rules/references/public-readme.md -->
+TalonCache keeps values in memory and removes some of them when a limit is reached: a number of entries, a total size, or
+both. It has three caches with the same methods, and your bundle contains only the one you import.
 
-One plain sentence that says what TalonCache is.
+```ts
+import { TalonCache } from "taloncache";
 
-```text
-A working example: a command with its output, or a short code sample you have run.
+const pages = new TalonCache<string, string>({ maxSize: 50_000_000 }); // about 50 MB of text
+
+function page(path: string): string {
+  let html = pages.get(path);
+  if (html === undefined) {
+    html = `<h1>${path}</h1>`; // the slow work you want to do less often
+    pages.set(path, html, html.length);
+  }
+  return html;
+}
+
+page("/about");
+console.log(pages.has("/about"), pages.size, pages.totalSize); // true 1 15
 ```
 
 **Good fit**
 
-- A situation where TalonCache is the right choice.
+- Results that take time to get again: rendered pages, database rows, API responses, compiled templates.
+- Values of very different sizes, where a limit on the number of entries says little about memory.
+- Code that runs in several places. It works in Bun, Node.js, Deno, Cloudflare Workers and browsers.
 
 **Not a fit**
 
-- A real reason to choose something else, and what to choose.
+- Entries that expire after some time, or a cache that loads missing values itself. Use
+  [lru-cache](https://github.com/isaacs/node-lru-cache).
+- A cache that several processes share, or that must survive a restart. Use [Valkey](https://valkey.io) or Redis.
+- A few hundred values that always fit. A `Map` is enough.
 
 ## Install
 
-The command that installs TalonCache, and the versions it needs.
+The first release is not on npm yet. After it, this will install TalonCache:
 
-## Usage
+```sh
+npm install taloncache
+```
 
-The most common task, in one example. [The guide](docs/guide.md) covers the rest.
+It is an ES module with its own types, and has no dependencies.
+
+## Which cache to use
+
+The table goes from most to fewest hits. A hit is a request that finds its value in the cache.
+
+| Cache            | Use it when                                                                     | Hits, entry limit ↑ | Hits, size limit ↑ | Minified, gzip |
+| ---------------- | ------------------------------------------------------------------------------- | ------------------- | ------------------ | -------------- |
+| **`TalonCache`** | getting a value again is slow, so each extra hit counts                         | 47.7%               | 47.9%              | 1.4 kB         |
+| **`SieveCache`** | values are quick to get again, so the cache itself should take little time      | 47.2%               | 45.8%              | 1.0 kB         |
+| **`LruCache`**   | the least recently used entry must go first, for example to replace another LRU | 45.8%               | 44.1%              | 1.0 kB         |
+
+The hits are means over eight recorded request logs from Twitter, Meta and Wikimedia, each with three cache sizes. The
+best cache differs from log to log: `LruCache` had the most hits on one of the eight with an entry limit.
+[The benchmarks](docs/benchmarks.md) show each log.
+
+## Speed
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/speed-dark.svg?v=1">
+  <img src="docs/assets/speed-light.svg?v=1" alt="Bar chart of million requests per second in Node.js with an entry limit: SieveCache 16.3, LruCache 14.1, TalonCache 9.6, @httpx/sieve 16.7, @neophi/sieve-cache 16.7, lru-cache 11.1 and s3-fifo-cache 10.4." width="100%">
+</picture>
+
+In Node.js 26.15.1, `SieveCache` handles 1.5 times as many requests per second as `lru-cache` 11.6.6, and `LruCache` 1.3
+times as many with the same hits. `SieveCache` is level with the two other SIEVE packages, which have no size limit.
+
+`TalonCache` was slower than `lru-cache` in 11 of 28 cases and never clearly faster. It had more hits in all 28, which
+makes up for the time once getting a missing value takes more than 0.02 ms, as a database or network request does.
+Measured on 2026-12-23. [The benchmarks](docs/benchmarks.md#speed) have every case, also in Bun and with a size limit.
+
+## Changing the cache
+
+To change to another cache, change the import. The methods and the limits stay the same:
+
+```ts
+import { SieveCache } from "taloncache/sieve";
+
+const users = new SieveCache<number, { name: string }>({ maxEntries: 10_000 });
+users.set(7, { name: "Ann" });
+console.log(users.get(7)?.name, users.get(8)); // Ann undefined
+```
+
+[The guide](docs/guide.md) has every method and option, and how each cache chooses what to remove.
 
 ## Development
 

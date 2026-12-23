@@ -91,11 +91,16 @@ export const THEMES = {
 /** @type {BrandConfig} */
 export const DEFAULT_CONFIG = {
   name: "TalonCache",
-  tagline: "Short description of what this project does",
-  chips: ["Feature one", "Feature two", "Feature three", "Zero dependencies"],
-  facts: "Bun and Node · MIT",
+  tagline: "Fast in-memory caches for JavaScript",
+  chips: ["Evicts by count or size", "LRU, SIEVE, Talon", "Separate imports", "No dependencies"],
+  facts: "Bun, Node, Deno, Workers, browsers · TypeScript · MIT",
   repoUrl: "github.com/bompus/taloncache",
+  accent: {
+    dark: { brandMid: "#a3e635", brandEnd: "#2dd4bf", glowSecondary: "#65a30d" },
+    light: { brandMid: "#4d7c0f", brandEnd: "#0f766e", glowSecondary: "#65a30d" },
+  },
   sourceJson: false,
+  renderMark,
 };
 
 /** Generated asset filenames relative to docs/assets/. */
@@ -240,6 +245,19 @@ export function defaultMark({ markId, size }) {
       <rect x="6" y="45" width="76" height="22" rx="11" fill="url(#${markId})" opacity="0.86"/>
       <rect x="6" y="82" width="54" height="22" rx="11" fill="url(#${markId})" opacity="0.76"/>
       <circle cx="91" cy="93" r="11" fill="url(#${markId})"/>
+    </g>`;
+}
+
+/**
+ * TalonCache mark: a claw lifts one slot out of a row.
+ * @param {{ markId: string, theme: BannerTheme, size: number }} opts
+ */
+function renderMark({ markId, size }) {
+  return `    <g aria-hidden="true" transform="scale(${(size / 120).toFixed(4)})" fill="url(#${markId})">
+      <path d="M50 0 L70 0 L70 12 C104 14 114 62 74 96 C86 72 84 40 60 36 C36 40 34 72 46 96 C6 62 16 14 50 12 Z"/>
+      <rect y="90" width="32" height="28" rx="7" opacity="0.5"/>
+      <rect x="45" y="54" width="30" height="28" rx="7"/>
+      <rect x="88" y="90" width="32" height="28" rx="7" opacity="0.5"/>
     </g>`;
 }
 
