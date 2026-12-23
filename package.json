@@ -1,10 +1,54 @@
 {
   "name": "taloncache",
+  "version": "0.0.0",
   "private": true,
+  "description": "Fast in-memory caches for JavaScript with an entry or byte limit: import only the eviction algorithm you want. No dependencies.",
+  "keywords": [
+    "bun",
+    "cache",
+    "eviction-policy",
+    "in-memory-cache",
+    "lru-cache",
+    "nodejs",
+    "s3-fifo",
+    "sieve",
+    "typescript",
+    "zero-dependency"
+  ],
+  "homepage": "https://github.com/bompus/taloncache#readme",
+  "bugs": {
+    "url": "https://github.com/bompus/taloncache/issues"
+  },
+  "license": "MIT",
+  "author": "bompus",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bompus/taloncache.git"
+  },
+  "files": [
+    "dist"
+  ],
   "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./sieve": {
+      "types": "./dist/sieve.d.ts",
+      "default": "./dist/sieve.js"
+    },
+    "./talon": {
+      "types": "./dist/talon.d.ts",
+      "default": "./dist/talon.js"
+    },
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "check": "bun scripts/git-env.ts bun run check:steps",
-    "check:steps": "bun fmt --no-script --check && oxlint --deny-warnings . && bun --check --tsconfig-override tsconfig.json && bun test"
+    "check:steps": "bun fmt --no-script --check && oxlint --deny-warnings . && bun --check --tsconfig-override tsconfig.json && bun test",
+    "build": "tsc -p tsconfig.build.json"
   },
   "devDependencies": {
     "@types/bun": "1.5.0",
