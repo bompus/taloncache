@@ -1,8 +1,9 @@
 // What every cache in the package promises, so that switching the import never changes the API.
 import { describe, expect, test } from "bun:test";
-import { SieveCache, TalonCache } from "../src/index.ts";
+import { LruCache, SieveCache, TalonCache } from "../src/index.ts";
 
 describe.each([
+  ["LruCache", LruCache],
   ["SieveCache", SieveCache],
   ["TalonCache", TalonCache],
 ] as const)("%s", (_name, Cache) => {
@@ -50,6 +51,12 @@ describe.each([
     expect([...cache]).toEqual([...cache.entries()]);
     cache.set("d", 4);
     expect(cache.has("a")).toBe(false);
+  });
+
+  test("the key -0 comes back as 0, as from a Map", () => {
+    const cache = new Cache<number, string>({ maxEntries: 2 });
+    cache.set(-0, "zero");
+    expect([...cache]).toStrictEqual([[0, "zero"]]);
   });
 
   test("a new key that takes the slot of an evicted one keeps nothing of it", () => {

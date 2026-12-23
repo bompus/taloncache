@@ -35,6 +35,10 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./lru": {
+      "types": "./dist/lru.d.ts",
+      "default": "./dist/lru.js"
+    },
     "./sieve": {
       "types": "./dist/sieve.d.ts",
       "default": "./dist/sieve.js"

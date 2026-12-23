@@ -3,6 +3,7 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { version } from "../package.json";
 
 const root = resolve(import.meta.dir, "..");
 let folder: string;
@@ -22,27 +23,28 @@ beforeAll(() => {
   run(root, process.execPath, "pm", "pack", "--destination", folder);
   const installed = join(folder, "node_modules", "taloncache");
   mkdirSync(installed, { recursive: true });
-  run(folder, "tar", "-xzf", "taloncache-0.0.0.tgz", "-C", installed, "--strip-components=1");
+  run(folder, "tar", "-xzf", `taloncache-${version}.tgz`, "-C", installed, "--strip-components=1");
 });
 
 afterAll(() => rmSync(folder, { recursive: true, force: true }));
 
 const program = `
-import { SieveCache, TalonCache } from "taloncache";
+import { LruCache, SieveCache, TalonCache } from "taloncache";
+import { LruCache as Lru } from "taloncache/lru";
 import { SieveCache as Sieve } from "taloncache/sieve";
 import { TalonCache as Talon } from "taloncache/talon";
-const kept = [SieveCache, TalonCache].map((Cache) => {
+const kept = [LruCache, SieveCache, TalonCache].map((Cache) => {
   const cache = new Cache({ maxEntries: 10, maxSize: 100 });
   for (let key = 0; key < 100; key++) cache.set(key, key, 20);
   return [cache.size, cache.totalSize, cache.get(99)].join();
 });
-console.log(kept.join(" "), Sieve === SieveCache, Talon === TalonCache);
+console.log(kept.join(" "), Lru === LruCache, Sieve === SieveCache, Talon === TalonCache);
 `;
 
 test.each([["bun"], ["node"]])("the built package runs in %s", (runtime) => {
   writeFileSync(join(folder, "app.mjs"), program);
   const command = runtime === "bun" ? process.execPath : runtime;
-  expect(run(folder, command, "app.mjs")).toBe("5,100,99 5,100,99 true true\n");
+  expect(run(folder, command, "app.mjs")).toBe("5,100,99 5,100,99 5,100,99 true true true\n");
 });
 
 test("a bundle holds only the cache it imports", async () => {
@@ -52,9 +54,9 @@ test("a bundle holds only the cache it imports", async () => {
     const result = await Bun.build({ entrypoints: [entry] });
     return (await result.outputs[0]?.text()) ?? "";
   };
-  const [sieve, talon] = [await bundle("SieveCache"), await bundle("TalonCache")];
-  expect(sieve).toContain("class SieveCache");
-  expect(sieve).not.toContain("class TalonCache");
-  expect(talon).toContain("class TalonCache");
-  expect(talon).not.toContain("class SieveCache");
+  const names = ["LruCache", "SieveCache", "TalonCache"];
+  for (const name of names) {
+    const code = await bundle(name);
+    expect(names.filter((other) => code.includes(`class ${other}`))).toEqual([name]);
+  }
 });
