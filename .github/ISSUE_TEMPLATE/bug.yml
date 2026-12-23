@@ -1,0 +1,28 @@
+name: Bug
+description: Something fails or gives a wrong result.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Report a security problem privately, from the repository's **Security** tab, not here.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: The exact command you ran, or the smallest code that shows the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What you expected, and what happened
+      description: Include the error output. Remove anything private first.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: The project's version or commit, your runtime and its version, and your operating system.
+    validations:
+      required: true

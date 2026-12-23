@@ -1,0 +1,19 @@
+{
+  "name": "taloncache",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "bun scripts/git-env.ts bun run check:steps",
+    "check:steps": "bun fmt --no-script --check && oxlint --deny-warnings . && bun --check --tsconfig-override tsconfig.json && bun test test/visuals.test.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "tsrs": "7.1.0",
+    "typescript": "7.1.2"
+  },
+  "engines": {
+    "bun": ">=1.4.4"
+  }
+}

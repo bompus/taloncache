@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="taloncache-social-preview-title taloncache-social-preview-desc" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="taloncache-social-preview-title">TalonCache: Short description of what this project does</title>
+  <desc id="taloncache-social-preview-desc">TalonCache social preview: Short description of what this project does — Feature one, Feature two, Feature three, Zero dependencies. Bun and Node · MIT.</desc>
+  <defs>
+    <linearGradient id="taloncache-social-preview-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b18"/>
+      <stop offset="55%" stop-color="#0a1024"/>
+      <stop offset="100%" stop-color="#081220"/>
+    </linearGradient>
+    <radialGradient id="taloncache-social-preview-glow-a" cx="86%" cy="14%" r="50%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#5eead4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="taloncache-social-preview-glow-b" cx="10%" cy="92%" r="52%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="taloncache-social-preview-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="taloncache-social-preview-brand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="50%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="taloncache-social-preview-mark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="55%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#taloncache-social-preview-bg)"/>
+  <rect width="1280" height="640" fill="url(#taloncache-social-preview-grid)"/>
+  <rect width="1280" height="640" fill="url(#taloncache-social-preview-glow-a)"/>
+  <rect width="1280" height="640" fill="url(#taloncache-social-preview-glow-b)"/>
+  <g transform="translate(80, 78)">
+    <g aria-hidden="true" transform="scale(1.2143)">
+      <rect x="6" y="8" width="100" height="22" rx="11" fill="url(#taloncache-social-preview-mark)" opacity="0.96"/>
+      <rect x="6" y="45" width="76" height="22" rx="11" fill="url(#taloncache-social-preview-mark)" opacity="0.86"/>
+      <rect x="6" y="82" width="54" height="22" rx="11" fill="url(#taloncache-social-preview-mark)" opacity="0.76"/>
+      <circle cx="91" cy="93" r="11" fill="url(#taloncache-social-preview-mark)"/>
+    </g>
+    <text x="172" y="114" font-size="128" font-weight="800" letter-spacing="-3.08" fill="url(#taloncache-social-preview-brand)">TalonCache</text>
+    <text x="2" y="226" font-size="50" font-weight="400" fill="#cbd5e1">Short description of what this project does</text>
+    <g transform="translate(0, 266)">
+      <g transform="translate(0, 0)">
+        <rect x="0" y="0" width="249" height="60" rx="30" fill="#11182c" stroke="#64748b" stroke-opacity="0.65" stroke-width="1.4"/>
+        <text x="124.5" y="39" font-size="30" font-weight="600" fill="#e2e8f0" text-anchor="middle">Feature one</text>
+        <rect x="263" y="0" width="249" height="60" rx="30" fill="#11182c" stroke="#64748b" stroke-opacity="0.65" stroke-width="1.4"/>
+        <text x="387.5" y="39" font-size="30" font-weight="600" fill="#e2e8f0" text-anchor="middle">Feature two</text>
+      </g>
+      <g transform="translate(0, 74)">
+        <rect x="0" y="0" width="271" height="60" rx="30" fill="#11182c" stroke="#64748b" stroke-opacity="0.65" stroke-width="1.4"/>
+        <text x="135.5" y="39" font-size="30" font-weight="600" fill="#e2e8f0" text-anchor="middle">Feature three</text>
+        <rect x="285" y="0" width="360" height="60" rx="30" fill="#11182c" stroke="#64748b" stroke-opacity="0.65" stroke-width="1.4"/>
+        <text x="465" y="39" font-size="30" font-weight="600" fill="#e2e8f0" text-anchor="middle">Zero dependencies</text>
+      </g>
+    </g>
+  </g>
+  <text x="80" y="588" font-size="22" font-weight="400" fill="#94a3b8">Bun and Node · MIT</text>
+  <text x="1200" y="588" font-size="22" font-weight="700" fill="#e2e8f0" text-anchor="end">github.com/bompus/taloncache</text>
+</svg>
