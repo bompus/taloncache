@@ -1,8 +1,11 @@
 // What every cache in the package promises, so that switching the import never changes the API.
 import { describe, expect, test } from "bun:test";
-import { SieveCache } from "../src/index.ts";
+import { SieveCache, TalonCache } from "../src/index.ts";
 
-describe.each([["SieveCache", SieveCache]] as const)("%s", (_name, Cache) => {
+describe.each([
+  ["SieveCache", SieveCache],
+  ["TalonCache", TalonCache],
+] as const)("%s", (_name, Cache) => {
   test("with only maxSize, the number of entries is limited by their sizes alone", () => {
     const cache = new Cache<number, string>({ maxSize: 1000 });
     for (let key = 0; key < 5000; key++) {
