@@ -181,8 +181,9 @@ export class SieveCache<K, V> {
     const older = this.#older;
     const slots = this.#slots;
     const keys = this.#keys;
-    slots.delete(keys[slot] as K);
+    // Adding first is faster in Node, and a throw from a full Map then leaves the queue intact.
     slots.set(key, slot);
+    slots.delete(keys[slot] as K);
     keys[slot] = key;
     this.#values[slot] = value;
     const next = newer[slot]!;
