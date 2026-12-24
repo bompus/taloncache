@@ -16,13 +16,13 @@ Rings were chosen on 2026-12-24 because they took less time in every group of te
 
 | Time per request, linked lists = 100 ↓ | Rings, median [lowest–highest run] |
 | -------------------------------------- | ---------------------------------: |
-| Node.js 26.15.1, entry limit           |                   95.7 [95.5–96.5] |
-| Node.js 26.15.1, size limit            |                   95.2 [94.5–96.5] |
-| Bun 1.5.0, entry limit                 |                   94.6 [94.3–95.1] |
-| Bun 1.5.0, size limit                  |                   88.9 [88.8–89.0] |
+| Node.js 26.15.1, entry limit           |                   95.3 [95.1–95.5] |
+| Node.js 26.15.1, size limit            |                   96.1 [95.5–96.3] |
+| Bun 1.5.0, entry limit                 |                   95.7 [95.1–95.9] |
+| Bun 1.5.0, size limit                  |                   90.5 [89.8–90.7] |
 
 Each group is the geometric mean over parts of the Twitter 52, Meta CDN 1 and Wikimedia media logs, in three runs. A
-second copy of the linked lists in the same runs came to between 98.8 and 99.9.
+second copy of the linked lists in the same runs came to between 99.0 and 100.8.
 
 A likely reason is memory access. Taking an entry out of a linked list also changes its two neighbors, which can be
 anywhere in memory. A ring is read and written in order. This was not measured separately.
@@ -44,6 +44,9 @@ The last version with linked lists is commit `2ac0b1f`:
 ```sh
 git show 2ac0b1f:src/talon.ts > talon-lists.ts
 ```
+
+It lacks two later changes, for caches with both limits and for keys that are set again with the same size. Tests that
+only set a key after a miss, with one limit, do not need them.
 
 Run both in one process, in turns, as in [how speed was measured](benchmarks.md#how-speed-was-measured), and add a
 second copy of one of them to see the noise. Small differences in the code matter: rings that were looked up in an

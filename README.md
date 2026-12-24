@@ -80,8 +80,8 @@ best cache differs from log to log: `LruCache` had the most hits on one of the e
 ## Hits, speed and memory
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/overview-dark.svg?v=2">
-  <img src="docs/assets/overview-light.svg?v=2" alt="Bar charts of hits and speed with an entry limit, hits and speed with a size limit, and memory, for seven caches. TalonCache has the most extra hits against an LRU cache, 19 in 1,000 requests with an entry limit and 38 with a size limit. SieveCache and the two other SIEVE packages are the fastest with an entry limit, and SieveCache is the fastest with a size limit. TalonCache and s3-fifo-cache need the most memory for each entry." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/overview-dark.svg?v=3">
+  <img src="docs/assets/overview-light.svg?v=3" alt="Bar charts of hits and speed with an entry limit, hits and speed with a size limit, and memory, for seven caches. TalonCache has the most extra hits against an LRU cache, 19 in 1,000 requests with an entry limit and 38 with a size limit. SieveCache and the two other SIEVE packages are the fastest with an entry limit, and SieveCache is the fastest with a size limit. TalonCache and s3-fifo-cache need the most memory for each entry." width="100%">
 </picture>
 
 An extra hit is a miss less. If getting a missing value takes 10 ms, 38 extra hits in 1,000 requests save 380 ms.
@@ -89,8 +89,9 @@ An extra hit is a miss less. If getting a missing value takes 10 ms, 38 extra hi
 In Node.js 26.15.1, `SieveCache` handles 1.5 times as many requests per second as `lru-cache` 11.6.6, and `LruCache` 1.3
 times as many with the same hits. `SieveCache` is level with the two other SIEVE packages, which have no size limit.
 
-`TalonCache` was slower than `lru-cache` in 9 of 28 cases and faster in 2. It had more hits in all 28, which
-makes up for the time once getting a missing value takes more than 0.01 ms, as a database or network request does.
+`TalonCache` was slower than `lru-cache` in 2 of 14 cases in Node.js and faster in 6. In Bun it was slower in 11 of 14.
+It had more hits in all of them, which makes up for the time once getting a missing value takes more than 0.01 ms, as a
+database or network request does.
 Measured on 2026-12-24. [The benchmarks](docs/benchmarks.md) have every case, and how it was measured.
 
 ## Changing the cache

@@ -39,13 +39,14 @@ The share of requests that found their value in the cache, in percent. For each 
 | **Mean**        |     **47.9** |                           46.3 |         45.8 |       44.1 |
 
 - **No cache is best everywhere.** `LruCache` has the most hits on the second Meta CDN log with an entry limit.
-- **More hits are not always more bytes.** With a size limit, `TalonCache` prefers small entries. The share of
-  bytes that came from the cache was 51.0% with `favor: "bytes"`, 50.4% with `SieveCache`, 50.3% with `TalonCache` and 49.1% with `LruCache`.
+- **More hits are not always more bytes.** With a size limit, `TalonCache` prefers small entries. The share of bytes
+  that came from the cache was 51.0% with `favor: "bytes"`, 50.4% with `SieveCache`, 50.3% with `TalonCache` and 49.1%
+  with `LruCache`.
 
 ### How it was measured
 
-- Each log is 1,000,000 requests in their recorded order. For each request, the test calls `get`, and `set` after a miss,
-  starting with an empty cache. The counts are exact and do not depend on the computer.
+- Each log is 1,000,000 requests in their recorded order. For each request, the test calls `get`, and `set` after a
+  miss, starting with an empty cache. The counts are exact and do not depend on the computer.
 - `TalonCache` was designed on other logs, or other parts of these logs. For the size limit, two candidates were then
   tried on the logs above, and the one with more hits became `TalonCache`.
 - `favor: "bytes"` was chosen with the logs above, so it had one more test, on the third million requests of Twitter 52,
@@ -62,8 +63,8 @@ time to get a missing value is not included, so a cache with more hits can still
 is the geometric mean over all cases.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/speed-dark.svg?v=3">
-  <img src="assets/speed-light.svg?v=3" alt="Million requests per second of eight caches in Node.js and Bun, with an entry limit and with a size limit. SieveCache and the two other SIEVE packages are the fastest. The tables below have the numbers." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/speed-dark.svg?v=4">
+  <img src="assets/speed-light.svg?v=4" alt="Million requests per second of eight caches in Node.js and Bun, with an entry limit and with a size limit. SieveCache and the two other SIEVE packages are the fastest. The tables below have the numbers." width="100%">
 </picture>
 
 <!-- speed tables: written by scripts/make-speed.ts -->
@@ -72,108 +73,109 @@ is the geometric mean over all cases.
 
 | Cache               | Million requests per second ↑ | Against lru-cache, 10 cases: faster / unclear / slower |
 | ------------------- | ----------------------------: | -----------------------------------------------------: |
-| **`SieveCache`**    |                          20.0 |                                              8 / 2 / 0 |
-| **`LruCache`**      |                          17.6 |                                              7 / 3 / 0 |
-| **`TalonCache`**    |                          13.2 |                                              1 / 7 / 2 |
-| @neophi/sieve-cache |                          20.9 |                                              8 / 2 / 0 |
-| @httpx/sieve        |                          20.6 |                                              8 / 2 / 0 |
-| lru-cache           |                          13.5 |                                                        |
-| s3-fifo-cache       |                          13.3 |                                              1 / 9 / 0 |
+| **`SieveCache`**    |                          22.8 |                                             10 / 0 / 0 |
+| **`LruCache`**      |                          20.1 |                                             10 / 0 / 0 |
+| **`TalonCache`**    |                          15.5 |                                              3 / 5 / 2 |
+| @neophi/sieve-cache |                          23.4 |                                             10 / 0 / 0 |
+| @httpx/sieve        |                          22.9 |                                             10 / 0 / 0 |
+| s3-fifo-cache       |                          15.9 |                                              2 / 6 / 2 |
+| lru-cache           |                          15.5 |                                                        |
 
 **Node.js 26.15.1, size limit**
 
 | Cache            | Million requests per second ↑ | Against lru-cache, 4 cases: faster / unclear / slower |
 | ---------------- | ----------------------------: | ----------------------------------------------------: |
-| **`SieveCache`** |                          17.0 |                                             4 / 0 / 0 |
-| **`LruCache`**   |                          13.5 |                                             2 / 2 / 0 |
-| **`TalonCache`** |                          11.3 |                                             1 / 3 / 0 |
-| lru-cache        |                           9.6 |                                                       |
-| caffeine-js      |                           7.4 |                                             0 / 2 / 2 |
+| **`SieveCache`** |                          20.6 |                                             4 / 0 / 0 |
+| **`LruCache`**   |                          16.7 |                                             4 / 0 / 0 |
+| **`TalonCache`** |                          14.7 |                                             3 / 1 / 0 |
+| lru-cache        |                          11.5 |                                                       |
+| caffeine-js      |                           9.0 |                                             0 / 0 / 4 |
 
 **Bun 1.5.0, entry limit**
 
 | Cache               | Million requests per second ↑ | Against lru-cache, 10 cases: faster / unclear / slower |
 | ------------------- | ----------------------------: | -----------------------------------------------------: |
-| **`SieveCache`**    |                          17.5 |                                              6 / 4 / 0 |
-| **`LruCache`**      |                          15.9 |                                              4 / 6 / 0 |
-| **`TalonCache`**    |                          10.2 |                                              0 / 5 / 5 |
-| @neophi/sieve-cache |                          17.5 |                                              5 / 5 / 0 |
-| @httpx/sieve        |                          17.0 |                                              6 / 4 / 0 |
-| lru-cache           |                          12.3 |                                                        |
-| s3-fifo-cache       |                          11.5 |                                              0 / 8 / 2 |
+| **`SieveCache`**    |                          23.7 |                                             10 / 0 / 0 |
+| **`LruCache`**      |                          21.8 |                                              9 / 1 / 0 |
+| **`TalonCache`**    |                          14.5 |                                              0 / 2 / 8 |
+| @neophi/sieve-cache |                          23.7 |                                             10 / 0 / 0 |
+| @httpx/sieve        |                          22.8 |                                             10 / 0 / 0 |
+| lru-cache           |                          17.8 |                                                        |
+| s3-fifo-cache       |                          16.7 |                                              2 / 6 / 2 |
 
 **Bun 1.5.0, size limit**
 
 | Cache            | Million requests per second ↑ | Against lru-cache, 4 cases: faster / unclear / slower |
 | ---------------- | ----------------------------: | ----------------------------------------------------: |
-| **`SieveCache`** |                          10.8 |                                             2 / 2 / 0 |
-| **`LruCache`**   |                           9.5 |                                             0 / 4 / 0 |
-| **`TalonCache`** |                           7.1 |                                             0 / 2 / 2 |
-| lru-cache        |                           8.2 |                                                       |
-| caffeine-js      |                           5.7 |                                             0 / 2 / 2 |
+| **`SieveCache`** |                          16.1 |                                             3 / 1 / 0 |
+| **`LruCache`**   |                          14.5 |                                             3 / 1 / 0 |
+| **`TalonCache`** |                          10.6 |                                             0 / 1 / 3 |
+| lru-cache        |                          12.7 |                                                       |
+| caffeine-js      |                           8.2 |                                             0 / 0 / 4 |
 
 <details>
 <summary>Every case: million requests per second, median [slowest–fastest run]</summary>
 
 **Node.js 26.15.1, entry limit**
 
-| Log, cache size      |       SieveCache |         LruCache |       TalonCache | @neophi/sieve-cache |     @httpx/sieve |        lru-cache |    s3-fifo-cache |
+| Log, cache size      |       SieveCache |         LruCache |       TalonCache | @neophi/sieve-cache |     @httpx/sieve |    s3-fifo-cache |        lru-cache |
 | -------------------- | ---------------: | ---------------: | ---------------: | ------------------: | ---------------: | ---------------: | ---------------: |
-| Zipf, 1%             | 22.5 [22.3–23.4] | 18.8 [18.4–18.9] | 16.8 [16.4–16.9] |    24.4 [24.3–24.4] | 24.3 [24.1–24.4] | 15.0 [15.0–15.2] | 16.2 [15.9–16.2] |
-| Zipf, 10%            | 19.1 [18.3–19.5] | 14.2 [13.6–14.5] | 11.2 [10.7–11.8] |    19.7 [19.3–19.8] | 19.6 [19.6–20.0] | 10.9 [10.6–11.5] | 10.7 [10.0–10.7] |
-| Twitter 52, 1%       | 28.9 [27.3–29.4] | 27.6 [26.5–28.5] | 21.7 [20.7–22.2] |    30.2 [28.6–30.2] | 28.6 [27.3–28.7] | 20.9 [20.2–21.3] | 20.8 [19.4–20.9] |
-| Twitter 52, 10%      | 21.9 [14.6–24.1] | 19.1 [13.3–20.9] | 16.8 [10.7–18.4] |    23.4 [15.7–25.3] | 23.2 [15.8–24.6] | 14.9 [10.8–16.6] |  15.3 [9.2–16.4] |
-| Meta KV 1, 1%        | 29.3 [25.3–29.3] | 29.2 [25.9–29.3] | 19.1 [16.7–19.2] |    30.2 [26.9–30.5] | 30.0 [26.2–30.0] | 21.7 [19.5–21.9] | 19.5 [16.5–19.6] |
-| Meta KV 1, 10%       | 20.8 [15.3–21.7] | 20.8 [14.5–21.8] |  15.2 [9.4–15.7] |    21.8 [15.5–22.3] | 21.7 [15.3–22.2] | 15.7 [10.8–16.4] |  14.3 [9.8–15.3] |
-| Meta CDN 1, 1%       | 22.0 [20.8–22.0] | 20.9 [20.0–21.2] | 17.0 [15.4–17.1] |    22.4 [21.4–22.6] | 21.8 [21.0–22.0] | 16.4 [15.6–16.5] | 16.8 [14.9–16.9] |
-| Meta CDN 1, 10%      | 15.5 [13.5–17.5] | 13.9 [12.2–16.2] |    7.5 [6.5–9.1] |    16.0 [13.8–18.3] | 15.8 [13.2–18.1] |  10.6 [9.8–12.2] |   9.2 [8.2–11.0] |
-| Wikimedia media, 1%  | 14.1 [11.2–15.8] |  11.9 [9.7–13.5] |   9.0 [7.5–10.4] |    14.7 [11.5–16.6] | 14.8 [11.8–16.5] |   9.4 [8.0–10.6] |   9.8 [7.7–11.1] |
-| Wikimedia media, 10% |  12.9 [9.3–13.6] |   9.5 [7.7–10.0] |    6.8 [4.9–7.1] |     13.5 [9.7–13.5] |  13.1 [9.5–13.4] |    7.0 [5.5–7.4] |    7.3 [6.0–8.1] |
+| Zipf, 1%             | 22.8 [21.6–24.7] | 18.1 [17.6–20.1] | 16.4 [15.7–18.4] |    23.9 [23.1–25.9] | 23.8 [23.4–25.8] | 15.5 [14.8–18.1] | 14.6 [14.3–16.3] |
+| Zipf, 10%            | 22.8 [19.3–23.2] | 18.2 [14.5–18.6] | 14.8 [10.8–15.8] |    23.2 [20.5–23.3] | 23.3 [20.2–23.6] | 14.0 [11.4–14.8] | 13.8 [11.3–14.3] |
+| Twitter 52, 1%       | 30.0 [29.9–30.7] | 29.0 [28.5–29.7] | 22.8 [22.6–23.7] |    31.2 [30.7–31.7] | 29.7 [29.3–30.5] | 22.5 [21.6–23.1] | 22.1 [21.9–22.3] |
+| Twitter 52, 10%      | 28.3 [24.4–28.4] | 24.1 [21.6–24.5] | 23.5 [19.3–24.2] |    28.2 [26.3–28.9] | 27.6 [25.4–28.1] | 21.8 [17.2–22.5] | 18.9 [17.1–19.3] |
+| Meta KV 1, 1%        | 30.0 [29.8–30.1] | 30.3 [29.9–30.3] | 19.8 [19.4–20.0] |    31.3 [30.8–31.5] | 31.0 [30.5–31.0] | 21.0 [20.4–21.0] | 22.7 [22.4–22.7] |
+| Meta KV 1, 10%       | 25.7 [25.1–25.9] | 26.0 [25.6–26.5] | 19.5 [19.4–19.8] |    25.9 [25.6–26.0] | 25.4 [24.9–25.6] | 19.2 [18.6–19.3] | 19.4 [19.3–19.5] |
+| Meta CDN 1, 1%       | 22.7 [22.6–23.2] | 21.9 [21.8–22.5] | 17.7 [17.7–18.1] |    23.3 [23.3–24.0] | 22.9 [22.7–23.2] | 18.4 [18.3–18.8] | 17.2 [17.1–17.4] |
+| Meta CDN 1, 10%      | 18.9 [18.8–19.4] | 17.2 [17.1–17.8] |  10.2 [9.7–10.7] |    19.4 [18.9–20.1] | 19.1 [18.5–19.6] | 12.0 [11.8–12.6] | 12.9 [12.6–13.5] |
+| Wikimedia media, 1%  | 16.1 [15.9–16.5] | 13.7 [13.5–14.2] | 10.6 [10.4–10.9] |    16.9 [16.8–17.6] | 16.8 [16.7–17.4] | 11.8 [11.5–12.1] | 10.8 [10.6–11.1] |
+| Wikimedia media, 10% | 16.0 [13.2–16.6] | 11.5 [10.1–11.6] |    8.3 [7.2–8.3] |    16.2 [13.7–16.8] | 15.5 [13.4–15.7] |    9.3 [8.8–9.3] |    8.8 [7.6–8.9] |
 
 **Node.js 26.15.1, size limit**
 
-| Log, cache size      |       SieveCache |         LruCache |       TalonCache |        lru-cache |     caffeine-js |
-| -------------------- | ---------------: | ---------------: | ---------------: | ---------------: | --------------: |
-| Twitter 52, 10%      | 25.4 [18.9–27.6] | 21.3 [15.6–24.2] | 16.1 [11.3–17.9] | 15.2 [11.5–16.6] | 10.6 [7.7–11.5] |
-| Meta KV 1, 10%       | 23.0 [17.9–24.1] | 18.4 [13.4–18.6] | 14.7 [10.6–15.4] |  13.1 [9.7–13.3] | 10.3 [8.0–10.6] |
-| Meta CDN 1, 10%      | 16.8 [12.2–18.7] | 13.8 [10.2–15.0] |  10.8 [6.9–12.4] |   9.6 [7.2–10.3] |   7.2 [4.6–7.9] |
-| Wikimedia media, 10% |    8.5 [8.1–9.2] |    6.1 [6.0–6.7] |    6.4 [5.8–7.1] |    4.4 [4.3–4.8] |   3.9 [3.6–4.1] |
+| Log, cache size      |       SieveCache |         LruCache |       TalonCache |        lru-cache |      caffeine-js |
+| -------------------- | ---------------: | ---------------: | ---------------: | ---------------: | ---------------: |
+| Twitter 52, 10%      | 30.5 [27.8–31.5] | 27.1 [24.8–28.2] | 21.5 [18.9–23.2] | 18.4 [16.8–18.9] | 13.1 [11.8–13.4] |
+| Meta KV 1, 10%       | 29.0 [28.2–31.3] | 24.1 [23.8–26.4] | 20.1 [19.0–22.9] | 16.4 [16.1–17.7] | 12.5 [12.0–13.2] |
+| Meta CDN 1, 10%      | 20.1 [19.9–20.5] | 16.7 [16.3–17.0] | 13.7 [13.1–14.4] | 11.3 [11.2–11.8] |    8.7 [8.4–9.0] |
+| Wikimedia media, 10% |  10.2 [8.4–10.2] |    7.2 [6.7–7.3] |    7.9 [6.7–7.9] |    5.2 [4.9–5.2] |    4.6 [4.3–4.6] |
 
 **Bun 1.5.0, entry limit**
 
 | Log, cache size      |       SieveCache |         LruCache |       TalonCache | @neophi/sieve-cache |     @httpx/sieve |        lru-cache |    s3-fifo-cache |
 | -------------------- | ---------------: | ---------------: | ---------------: | ------------------: | ---------------: | ---------------: | ---------------: |
-| Zipf, 1%             | 29.2 [24.6–33.0] | 24.2 [21.7–26.9] | 17.4 [15.0–19.4] |    27.1 [24.9–30.0] | 27.0 [24.3–31.0] | 19.0 [17.9–22.1] | 17.8 [14.9–21.5] |
-| Zipf, 10%            | 13.3 [11.9–14.2] |  11.0 [9.0–11.5] |    6.8 [5.7–7.0] |    13.9 [11.7–14.0] | 13.1 [11.9–13.7] |    8.7 [7.4–9.4] |    7.3 [6.4–7.6] |
-| Twitter 52, 1%       | 37.0 [30.9–37.2] | 32.8 [27.9–34.3] | 24.2 [20.6–24.8] |    34.7 [28.3–34.8] | 32.6 [28.4–34.1] | 26.6 [23.3–29.1] | 28.0 [22.1–28.6] |
-| Twitter 52, 10%      | 17.0 [16.3–19.4] | 14.3 [13.0–16.4] |  10.0 [9.2–11.5] |    17.8 [15.8–19.1] | 17.1 [15.4–18.7] | 12.1 [11.3–14.2] |   9.6 [8.8–10.5] |
-| Meta KV 1, 1%        | 36.3 [29.5–36.4] | 37.7 [31.8–37.7] | 23.6 [18.3–24.1] |    35.4 [28.4–36.0] | 34.1 [28.7–34.3] | 26.7 [25.5–30.2] | 29.7 [22.3–29.8] |
-| Meta KV 1, 10%       | 17.7 [11.2–18.1] | 15.5 [11.7–16.1] |    9.2 [7.1–9.8] |    17.6 [11.3–18.1] | 16.6 [11.3–16.8] |  11.4 [9.3–13.3] |  11.0 [7.5–11.1] |
-| Meta CDN 1, 1%       | 25.3 [24.3–26.2] | 26.2 [24.1–27.1] | 16.1 [15.8–16.2] |    25.4 [23.1–28.2] | 24.7 [22.8–26.3] | 19.9 [19.3–21.2] | 19.2 [18.4–19.7] |
-| Meta CDN 1, 10%      |  10.2 [9.7–10.8] |   8.8 [8.5–10.1] |    5.4 [5.2–6.1] |     10.7 [9.7–11.5] |  10.5 [9.7–11.2] |    7.5 [7.1–8.2] |    6.7 [6.5–7.3] |
-| Wikimedia media, 1%  | 15.8 [14.4–18.2] | 16.7 [16.6–19.2] |   8.9 [7.4–10.3] |    16.0 [15.1–19.3] | 15.8 [15.7–19.6] | 13.2 [12.9–15.3] |   8.6 [7.0–12.2] |
-| Wikimedia media, 10% |    4.2 [4.0–6.9] |    3.6 [3.0–5.9] |    2.6 [2.3–3.4] |       4.4 [3.9–6.9] |    4.5 [3.7–6.8] |    2.5 [2.2–4.1] |    3.3 [3.1–4.3] |
+| Zipf, 1%             | 34.6 [32.7–34.9] | 27.3 [26.8–27.8] | 20.6 [20.5–22.1] |    32.7 [32.4–32.8] | 31.9 [31.7–32.2] | 22.8 [22.8–22.9] | 24.1 [23.8–26.0] |
+| Zipf, 10%            | 20.0 [19.3–20.1] | 16.0 [15.7–16.1] | 11.1 [11.1–11.2] |    19.9 [19.5–20.0] | 19.2 [19.0–19.4] | 13.1 [12.6–13.7] | 11.9 [11.8–13.0] |
+| Twitter 52, 1%       | 40.1 [39.2–40.8] | 35.1 [34.9–35.5] | 27.5 [26.9–28.5] |    36.6 [35.7–36.6] | 34.7 [34.5–35.7] | 30.6 [28.9–30.7] | 31.8 [31.6–33.4] |
+| Twitter 52, 10%      | 26.6 [25.7–27.2] | 22.3 [22.1–23.1] | 17.0 [16.5–18.2] |    25.9 [25.4–26.1] | 24.9 [24.7–25.8] | 19.4 [18.1–20.1] | 15.8 [15.2–17.3] |
+| Meta KV 1, 1%        | 37.3 [35.3–37.9] | 39.4 [38.8–39.7] | 24.8 [24.4–25.8] |    35.6 [35.2–35.7] | 35.9 [35.7–37.4] | 31.0 [29.8–31.2] | 31.8 [31.3–33.4] |
+| Meta KV 1, 10%       | 23.6 [18.3–24.6] | 21.5 [18.7–22.5] | 14.2 [12.8–14.5] |    24.2 [19.1–25.6] | 21.8 [19.4–24.0] | 17.6 [15.1–17.7] | 16.0 [12.8–17.6] |
+| Meta CDN 1, 1%       | 27.6 [26.4–28.4] | 28.3 [27.1–29.2] | 18.2 [17.4–19.0] |    28.9 [27.0–29.2] | 27.0 [25.7–27.2] | 22.5 [22.2–22.9] | 23.3 [21.5–24.1] |
+| Meta CDN 1, 10%      | 14.2 [13.4–15.1] | 14.1 [12.3–14.6] |    8.6 [7.6–9.3] |    15.3 [14.3–15.7] | 14.8 [13.8–15.6] | 11.6 [10.3–12.4] |  10.2 [9.0–10.8] |
+| Wikimedia media, 1%  | 20.8 [20.7–22.0] | 21.7 [21.2–22.1] | 11.9 [11.3–12.3] |    22.2 [22.1–22.2] | 20.9 [20.4–21.3] | 17.3 [17.2–17.4] | 14.2 [13.6–14.6] |
+| Wikimedia media, 10% |  10.6 [8.4–11.1] |    9.5 [7.5–9.6] |    5.8 [4.2–5.9] |     11.1 [9.0–11.2] |  10.9 [8.4–11.0] |    7.2 [5.6–7.4] |    7.0 [5.2–7.0] |
 
 **Bun 1.5.0, size limit**
 
-| Log, cache size      |       SieveCache |         LruCache |      TalonCache |        lru-cache |   caffeine-js |
-| -------------------- | ---------------: | ---------------: | --------------: | ---------------: | ------------: |
-| Twitter 52, 10%      | 16.2 [15.4–16.8] | 14.6 [13.6–15.5] |  9.6 [9.3–10.3] | 12.8 [12.1–14.7] | 8.0 [7.6–8.6] |
-| Meta KV 1, 10%       |  14.9 [8.6–15.8] |  13.3 [8.2–14.0] | 10.7 [6.4–10.8] |  12.4 [7.3–12.6] | 9.3 [5.9–9.4] |
-| Meta CDN 1, 10%      | 13.1 [11.1–13.6] |  10.6 [8.8–11.0] |   7.0 [6.1–7.0] |    9.0 [8.0–9.1] | 5.9 [5.0–6.0] |
-| Wikimedia media, 10% |    4.3 [3.7–5.4] |    4.0 [3.1–4.9] |   3.6 [3.2–4.2] |    3.1 [2.5–3.9] | 2.5 [2.2–2.9] |
+| Log, cache size      |       SieveCache |         LruCache |       TalonCache |        lru-cache |      caffeine-js |
+| -------------------- | ---------------: | ---------------: | ---------------: | ---------------: | ---------------: |
+| Twitter 52, 10%      | 24.2 [23.8–26.2] | 22.5 [21.9–23.8] | 15.0 [14.8–16.7] | 19.6 [19.4–21.0] | 11.5 [11.1–11.9] |
+| Meta KV 1, 10%       | 21.3 [20.6–21.8] | 18.3 [17.8–18.8] | 14.9 [14.9–15.8] | 16.4 [16.1–17.1] | 12.3 [12.1–12.8] |
+| Meta CDN 1, 10%      | 17.1 [13.3–17.2] | 14.7 [12.5–15.7] |    9.2 [8.6–9.8] | 13.1 [11.7–13.9] |    7.6 [6.8–8.0] |
+| Wikimedia media, 10% |    7.7 [7.7–8.5] |    7.3 [7.3–7.8] |    6.2 [6.0–6.6] |    6.1 [6.0–6.8] |    4.2 [4.0–4.3] |
 
 </details>
 
 <!-- end of speed tables -->
 
 - **`SieveCache` is as fast as the other SIEVE packages, not faster.** Against `@neophi/sieve-cache` and
-  `@httpx/sieve`, 19 of the 20 cases show no clear difference, and both were faster in the other one. Those two have no
-  size limit.
-- **`TalonCache` is the slowest of the three.** With an entry limit it was slower than `lru-cache` in 7 of 20 cases, and
-  faster in one. On these logs it had more hits than `lru-cache` and `SieveCache` in every case. Against either one, the
-  extra hits make up for the extra time once a miss costs more than 0.01 ms, and in most cases far less.
-- **The runs varied by 20 to 30%** in a typical case, so only larger differences are clear.
+  `@httpx/sieve`, 16 of the 20 cases each show no clear difference. In the others, `@neophi/sieve-cache` was faster in 3
+  and slower in 1, and `@httpx/sieve` faster in 2 and slower in 2. Those two have no size limit.
+- **`TalonCache` is the slowest of the three.** With an entry limit it was slower than `lru-cache` in 2 of 10 cases in
+  Node.js and faster in 3. In Bun it was slower in 8 of 10. On these logs it had more hits than `lru-cache` and
+  `SieveCache` in every case. Against either one, the extra hits make up for the extra time once a miss costs more than
+  0.01 ms, and in most cases far less.
+- **The runs of a cache differed by 7 to 8%** in a typical case, so smaller differences are often not clear.
 
 ### How speed was measured
 
@@ -193,7 +195,8 @@ for (const [key, size] of requests) {
 - **Clear differences:** a difference counts only if it is over 3%, over the difference between two identical
   `SieveCache` arms, and no run of one cache overlaps a run of the other.
 - **Versions:** @httpx/sieve 0.2.1, @neophi/sieve-cache 1.5.0, @skj48817/caffeine-js 1.0.0, lru-cache 11.6.6 and
-  s3-fifo-cache 0.1.2, on an Intel Core Ultra 7 270K Plus with Linux, on 2026-12-24.
+  s3-fifo-cache 0.1.2, on an Intel Core Ultra 7 270K Plus with memory at 6000 MT/s and Linux, on 2026-12-24. The
+  processor did not slow down from heat during any run.
 - **Results:** [`bench/speed.json`](../bench/speed.json) has the time of every case. `bun scripts/make-speed.ts` writes
   the tables from it, and `bun scripts/make-figures.ts` draws all charts from the results in `bench/`.
 
@@ -206,10 +209,12 @@ What each cache needs for itself, without the keys and values.
   <img src="assets/memory-light.svg?v=1" alt="Memory of seven caches. In Node.js, LruCache and SieveCache need 98 bytes per entry and TalonCache 201. In Bun they need 160, 161 and 191. Two packages reserve 25 and 28 MB for a limit of 1,000,000 entries before it is used." width="100%">
 </picture>
 
-- **`TalonCache` needs more,** because it also remembers the keys of removed entries. The larger your values are, the less
-  this matters.
-- **A high limit costs nothing until it is used.** All caches here except `lru-cache` and `@neophi/sieve-cache` start small and grow.
-- **The number changes with the size of the cache,** because a `Map` and arrays grow in steps.
+- **`TalonCache` needs more,** because it also remembers the keys of removed entries. The larger your values are, the
+  less this matters.
+- **A high limit costs nothing until it is used.** All caches here except `lru-cache` and `@neophi/sieve-cache` start
+  small and grow.
+- **The number changes with the size of the cache,** because a `Map` and arrays grow in steps. A `Map` grows at other
+  sizes in Bun than in Node.js, so the difference between the two is larger at some limits and gone at others.
 
 ### How memory was measured
 
