@@ -1,6 +1,7 @@
 {
-  "about": "Nanoseconds per request: median, lowest and highest of n processes. crit: the smallest relative difference that counts.",
+  "about": "Nanoseconds per request: median, lowest and highest of n processes. crit: the smallest relative difference that counts. source: the git tree of src/ that was measured.",
   "date": "2026-12-24",
+  "source": "916c9dc50a76f9c3e41e1f12b963610b05d6a9d4",
   "versions": {
     "node": "26.15.1",
     "bun": "1.5.0",

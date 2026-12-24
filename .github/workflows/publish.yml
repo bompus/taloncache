@@ -1,0 +1,95 @@
+name: Publish
+
+# Runs when a version tag is pushed. The check job installs the dev dependencies, runs every check and packs the package,
+# and cannot publish. The publish job can, and installs nothing: it publishes the packed file, after comparing it with the
+# tagged commit. npm trusted publishing (OIDC) signs where the package comes from; no token is stored.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Tag commit is on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - name: The version, the changelog and the speeds belong to this tag
+        run: bun scripts/check-release.ts "$GITHUB_REF_NAME"
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: bun pm pack --destination packed
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: packed/taloncache-*.tgz
+          if-no-files-found: error
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+          path: packed
+      - name: The packed files are those of this commit, and dist/ has one file for each source
+        run: |
+          file="packed/taloncache-${GITHUB_REF_NAME#v}.tgz"
+          expected=$( (printf 'package/%s\n' LICENSE README.md package.json
+            for source in src/*.ts; do
+              name=$(basename "$source" .ts)
+              printf 'package/dist/%s\n' "$name.js" "$name.d.ts"
+            done) | sort)
+          diff <(echo "$expected") <(tar -tzf "$file" | sort)
+          for name in LICENSE README.md package.json; do
+            tar -xzOf "$file" "package/$name" | cmp - "$name"
+          done
+      # Running it again after a part of it failed must not fail for a version that is on npm already.
+      - name: Publish to npm
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if npm view "taloncache@$version" version --fetch-timeout=10000 --fetch-retries=0 >/dev/null 2>&1; then
+            echo "skip taloncache@$version (already published)"
+          else
+            npm publish "./packed/taloncache-$version.tgz" --ignore-scripts --provenance --access public
+          fi
+      # npm can show a new version late, so a green run means that it is really there (up to 30 minutes).
+      - name: Verify that npm has the version
+        run: |
+          package="taloncache@${GITHUB_REF_NAME#v}"
+          for i in $(seq 1 120); do
+            if npm view "$package" version --fetch-timeout=10000 --fetch-retries=0 >/dev/null 2>&1; then
+              echo "npm has $package"
+              exit 0
+            fi
+            echo "waiting for $package ($i of 120)"
+            sleep 15
+          done
+          echo "::error::$package never appeared on npm"
+          exit 1
