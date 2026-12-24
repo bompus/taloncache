@@ -26,7 +26,7 @@ const GRACE_SHIFT = 2;
 const NONE = 0;
 const INITIAL_SLOTS = 8;
 
-/** FIRST gives up entries once it would hold more than the limit divided by this. */
+/** FIRST gives up entries once it would hold more than the limit that was reached, divided by this. */
 const FIRST_DIVISOR = 10;
 /** `#maxGrace` when hits are favored. */
 const MAX_GRACE = 3;
@@ -75,7 +75,9 @@ export class TalonCache<K, V> {
   readonly #maxSize: number | undefined;
   /** `maxSize`, or `maxEntries` without it. Entries then weigh 1 each. */
   readonly #limit: number;
+  /** What FIRST may weigh when `#limit` is reached, and how many entries it may hold when `#maxEntries` is. */
   readonly #firstLimit: number;
+  readonly #firstEntries: number;
   /** How many times the hand may pass over a small unmarked entry in MAIN. */
   readonly #maxGrace: number;
 
@@ -122,6 +124,7 @@ export class TalonCache<K, V> {
     this.#maxSize = maxSize;
     this.#limit = maxSize ?? this.#maxEntries;
     this.#firstLimit = Math.floor(this.#limit / FIRST_DIVISOR);
+    this.#firstEntries = Math.floor(this.#maxEntries / FIRST_DIVISOR);
     this.#maxGrace = favor === "hits" ? MAX_GRACE : 0;
     this.#sizes = new Float64Array(maxSize === undefined ? 0 : INITIAL_SLOTS);
   }
@@ -267,8 +270,15 @@ export class TalonCache<K, V> {
 
   #makeRoom(weight: number): void {
     const first = this.#first;
-    while (this.size >= this.#maxEntries || this.#entryWeight() > this.#limit - weight) {
-      const firstIsFull = first.weight > this.#firstLimit - weight;
+    for (;;) {
+      const tooHeavy = this.#entryWeight() > this.#limit - weight;
+      if (!tooHeavy && this.size < this.#maxEntries) {
+        return;
+      }
+      // By weight alone, many small entries could stay in FIRST and leave no room for MAIN.
+      const firstIsFull = tooHeavy
+        ? first.weight > this.#firstLimit - weight
+        : first.count >= this.#firstEntries;
       if (first.count > 0 && (firstIsFull || first.count === this.size)) {
         this.#evictFromFirst();
       } else {

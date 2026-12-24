@@ -55,8 +55,9 @@ continues from there. This is [SIEVE](https://www.usenix.org/conference/nsdi24/p
 
 ### TalonCache
 
-New entries first go to a short line that holds a tenth of the limit. Those that are read there move on to a SIEVE line,
-and the others are removed. So a value that is asked for only once does not push out one that is used often.
+New entries first go to a short line that holds a tenth of the limit, or with both limits, of the one that is reached.
+Those that are read there move on to a SIEVE line, and the others are removed. So a value that is asked for only once does
+not push out one that is used often.
 
 The cache also remembers the keys of removed entries, without their values. If such a key is set again, it goes straight
 to the SIEVE line. With `maxSize`, small entries get up to three more chances before they are removed, because many small

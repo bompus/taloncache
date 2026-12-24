@@ -123,11 +123,16 @@ class ArrayModel {
 
   makeRoom(weight: number): void {
     const limit = this.maxSize ?? this.maxEntries;
-    while (
-      weightOf(this.residents()) + weight > limit ||
-      this.residents().length >= this.maxEntries
-    ) {
-      const firstIsFull = weightOf(this.first) + weight > Math.floor(limit / 10);
+    for (;;) {
+      const tooHeavy = weightOf(this.residents()) + weight > limit;
+      const tooMany = this.residents().length >= this.maxEntries;
+      if (!tooHeavy && !tooMany) {
+        return;
+      }
+      // The queue may hold a tenth of the limit that was reached, and of the size if both were.
+      const firstIsFull = tooHeavy
+        ? weightOf(this.first) + weight > Math.floor(limit / 10)
+        : this.first.length + 1 > Math.floor(this.maxEntries / 10);
       if (this.first.length > 0 && (firstIsFull || this.main.length === 0)) {
         this.evictFromFirst();
       } else {
@@ -458,6 +463,20 @@ describe("queues", () => {
 });
 
 describe("size limit", () => {
+  test("small entries that are set once do not push out larger ones when the entry limit is reached", () => {
+    const cache = new TalonCache<string, number>({ maxEntries: 40, maxSize: 1_000_000 });
+    let misses = 0;
+    for (let i = 0; i < 4000; i++) {
+      const page = `page${i % 10}`;
+      if (cache.get(page) === undefined) {
+        misses++;
+        cache.set(page, i, 10_000);
+      }
+      cache.set(`once${i}`, i, 10);
+    }
+    expect(misses).toBe(10); // Only the first read of each page.
+  });
+
   test("replacing an entry frees its size first and takes its new size", () => {
     const cache = new TalonCache<string, unknown>({ maxEntries: 3, maxSize: 10 });
     cache.set("a", 1, 5);
