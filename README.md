@@ -61,6 +61,9 @@ bun add taloncache # or: npm install taloncache
 
 It is an ES module with its own types, and has no dependencies. It needs Bun 1.4.4 or Node.js 22, or a later version.
 
+Then [make a first cache](docs/first-cache.md). If it does not do what you expect, see
+[Troubleshooting](docs/troubleshooting.md).
+
 ## Which cache to use
 
 The table goes from most to fewest hits. A hit is a request that finds its value in the cache.
@@ -105,6 +108,11 @@ console.log(users.get(7)?.name, users.get(8)); // Ann undefined
 ```
 
 [The guide](docs/guide.md) has every method and option, and how each cache chooses what to remove.
+
+## Documentation
+
+[The documentation overview](docs/README.md) lists every page: a first cache, the guide, troubleshooting, the benchmarks
+and the design notes.
 
 ## Development
 
