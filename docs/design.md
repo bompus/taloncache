@@ -29,7 +29,7 @@ anywhere in memory. A ring is read and written in order. This was not measured s
 
 Rings have costs too:
 
-- The bundle with only `TalonCache` is 1.6 kB instead of 1.4 kB (minified, gzip).
+- The bundle with only `TalonCache` is 1.7 kB instead of 1.4 kB (minified, gzip).
 - Removing an entry from the middle leaves a hole, so a full ring is copied without its holes. A test checks that
   deleting entries does not make a ring grow without end.
 
