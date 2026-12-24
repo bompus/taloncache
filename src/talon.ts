@@ -437,7 +437,17 @@ export class TalonCache<K, V> {
       this.#vacant = this.#at[slot]!;
     }
     this.#keys[slot] = key;
+    if (vacant === NONE && slot === this.#maxEntries * 2) {
+      this.#trim();
+    }
     return slot;
+  }
+
+  /** Gives back the spare room of the arrays, once every slot they can need exists. */
+  #trim(): void {
+    this.#values[this.#keys.length - 1] = undefined;
+    this.#keys = this.#keys.slice();
+    this.#values = this.#values.slice();
   }
 
   #grow(): void {

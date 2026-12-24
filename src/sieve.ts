@@ -248,6 +248,9 @@ export class SieveCache<K, V> {
     }
     this.#keys[slot] = key;
     this.#values[slot] = value;
+    if (reused === END && slot === this.#maxEntries) {
+      this.#trim();
+    }
     this.#marked[slot] = 0;
 
     const newest = this.#older[END]!;
@@ -256,6 +259,12 @@ export class SieveCache<K, V> {
     this.#newer[newest] = slot;
     this.#older[END] = slot;
     return slot;
+  }
+
+  /** Gives back the spare room of the arrays, once every slot they can need exists. */
+  #trim(): void {
+    this.#keys = this.#keys.slice();
+    this.#values = this.#values.slice();
   }
 
   #grow(): void {
