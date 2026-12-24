@@ -55,7 +55,8 @@ class ArrayModel {
 
   set(key: string, value: unknown, size = 0): boolean {
     const position = this.position(key);
-    if (position >= 0 && this.maxSize === undefined) {
+    const sameSize = this.maxSize === undefined || this.queue[position]?.size === size;
+    if (position >= 0 && sameSize) {
       this.queue[position]!.value = value;
       return true;
     }
@@ -324,12 +325,12 @@ describe("size limit", () => {
     expect(cache.totalSize).toBe(8);
   });
 
-  test("replacing an entry frees its size first and makes it the newest, unmarked", () => {
+  test("an entry replaced with another size frees its old size first and becomes the newest, unmarked", () => {
     const cache = new SieveCache<string, unknown>({ maxEntries: 2, maxSize: 10 });
     cache.set("a", 1, 5);
     cache.set("b", 2, 5);
     cache.get("a");
-    cache.set("a", 3, 5);
+    cache.set("a", 3, 4);
     expect([...cache]).toEqual([
       ["b", 2],
       ["a", 3],
@@ -436,14 +437,14 @@ describe("keys, values and iteration", () => {
     }
   });
 
-  test("entries may be added and replaced while iterating: the replaced key is the newest, so it comes again", () => {
+  test("entries may be added and replaced while iterating: a key replaced with another size is the newest, so it comes again", () => {
     const cache = new SieveCache<string, number>({ maxEntries: 9, maxSize: 9 });
     ["a", "b", "c"].forEach((key, index) => cache.set(key, index, 1));
     const seen: string[] = [];
     for (const [key, value] of cache) {
       seen.push(key);
       if (key === "a" && value === 0) {
-        cache.set("a", 9, 1);
+        cache.set("a", 9, 2);
         cache.set("d", 3, 1);
       }
     }

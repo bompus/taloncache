@@ -164,8 +164,8 @@ export class TalonCache<K, V> {
   /**
    * Stores a value, evicting others if needed. `size` is required with `maxSize` and ignored without it.
    *
-   * Without `maxSize`, a key that is already stored keeps its place in its queue and its mark. With
-   * it, the old entry is removed and the new one starts again in FIRST.
+   * A key that is already stored keeps its place in its queue and its mark, unless its size changes.
+   * Then the old entry is removed and the new one starts again in FIRST.
    *
    * Returns false if the entry is larger than `maxSize`. It is then not stored, and an older value
    * under the same key is removed.
@@ -175,12 +175,7 @@ export class TalonCache<K, V> {
     const stored = slot !== undefined && (this.#state[slot]! & RING_BITS) !== GHOST;
     let weight = 1;
 
-    if (this.#maxSize === undefined) {
-      if (stored) {
-        this.#values[slot!] = value;
-        return true;
-      }
-    } else {
+    if (this.#maxSize !== undefined) {
       requirePositiveInteger("size", size);
       if (size > this.#maxSize) {
         if (stored) {
@@ -189,6 +184,10 @@ export class TalonCache<K, V> {
         return false;
       }
       weight = size;
+    }
+    if (stored && this.#weightOf(slot!) === weight) {
+      this.#values[slot!] = value;
+      return true;
     }
 
     const wasGhost = slot !== undefined && !stored;

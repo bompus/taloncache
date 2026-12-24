@@ -31,6 +31,22 @@ describe.each([
     expect(cache.size).toBe(0);
   });
 
+  test("setting an entry again with the same size keeps the chance that reading gave it", () => {
+    const cache = new Cache<string, number>({ maxSize: 100 });
+    cache.set("read", 1, 10);
+    cache.get("read");
+    expect(cache.set("read", 2, 10)).toBe(true);
+    for (let i = 0; i < 9; i++) {
+      cache.set(`new${i}`, i, 10);
+    }
+    expect(cache.totalSize).toBe(100);
+    if (Cache === LruCache) {
+      cache.get("read");
+    }
+    cache.set("one more", 0, 10);
+    expect(cache.peek("read")).toBe(2);
+  });
+
   test("options without a limit are refused", () => {
     const create = (options: object) => () => new Cache(options as { maxEntries: number });
     expect(create({})).toThrow(new TypeError("set maxEntries, maxSize or both"));

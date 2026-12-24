@@ -42,6 +42,10 @@ Keys can be of any type and are compared as in a `Map`: two objects are the same
 
 If you store `undefined` as a value, `get` cannot tell it from a missing key. Use `has` then.
 
+With `SieveCache` and `TalonCache`, a key that you set again with the same size keeps its place, so refreshing a value does
+not cost it its chance to stay. With another size it starts again as a new entry. With `LruCache`, setting a key always
+makes it the newest.
+
 When `set` returns `false`, the new value is not stored, and an older value under the same key is removed. So the cache
 never returns a value that you tried to replace.
 

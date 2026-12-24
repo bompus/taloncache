@@ -143,7 +143,7 @@ class ArrayModel {
 
   set(key: string, value: unknown, size?: number): boolean {
     const resident = this.find(key);
-    if (resident && this.maxSize === undefined) {
+    if (resident && (this.maxSize === undefined || resident.weight === size)) {
       resident.value = value;
       return true;
     }
@@ -477,7 +477,7 @@ describe("size limit", () => {
     expect(misses).toBe(10); // Only the first read of each page.
   });
 
-  test("replacing an entry frees its size first and takes its new size", () => {
+  test("an entry replaced with another size frees its old size first", () => {
     const cache = new TalonCache<string, unknown>({ maxEntries: 3, maxSize: 10 });
     cache.set("a", 1, 5);
     cache.set("b", 2, 5);

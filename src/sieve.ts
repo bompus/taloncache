@@ -89,8 +89,8 @@ export class SieveCache<K, V> {
   /**
    * Stores a value, evicting others if needed. `size` is required with `maxSize` and ignored without it.
    *
-   * Without `maxSize`, a key that is already stored keeps its place in the queue and its mark. With
-   * it, the old entry is removed and the new one joins the queue as the newest.
+   * A key that is already stored keeps its place in the queue and its mark, unless its size changes.
+   * Then the old entry is removed and the new one joins the queue as the newest.
    *
    * Returns false if the entry is larger than `maxSize`. It is then not stored, and an older value
    * under the same key is removed.
@@ -114,6 +114,10 @@ export class SieveCache<K, V> {
 
     requirePositiveInteger("size", size);
     if (current !== undefined) {
+      if (this.#sizes[current] === size) {
+        this.#values[current] = value;
+        return true;
+      }
       this.#remove(key, current);
     }
     if (size > maxSize) {
@@ -154,7 +158,7 @@ export class SieveCache<K, V> {
 
   /**
    * Yields `[key, value]` from the oldest entry to the newest, without marking them as used. The cache
-   * may change meanwhile, as a `Map` may: with `maxSize`, a replaced entry is the newest and comes again.
+   * may change meanwhile, as a `Map` may: an entry whose size changes is the newest and comes again.
    */
   entries(): Generator<[K, V], void, undefined> {
     return this[Symbol.iterator]();
