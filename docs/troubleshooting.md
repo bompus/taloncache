@@ -14,7 +14,9 @@ does not do what you expect.
 
 ## The hit rate is low
 
-1. Look at `cache.size`. If it is far below the limit, the limit is not the problem: the requests don't repeat.
+1. See if the cache is full. With `maxEntries`, compare it with `cache.size`; with `maxSize`, compare that with
+   `cache.totalSize`. If you set both, one of them at its limit is enough. If neither is near its limit, the limit is not
+   the problem: the requests don't repeat.
 2. If the cache is full, try twice the limit and compare.
 3. Then try another cache on the same requests. No cache is best everywhere
    ([hits on eight request logs](benchmarks.md#hits)).
