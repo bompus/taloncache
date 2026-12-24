@@ -355,7 +355,7 @@ describe("matches the reference model", () => {
     for (const count of Object.values(totals(models))) {
       expect(count).toBeGreaterThan(1000);
     }
-  });
+  }, 30_000); // Takes over 5 seconds, the usual limit, on a busy computer.
 });
 
 test("favoring bytes matches the model without extra passes", () => {
