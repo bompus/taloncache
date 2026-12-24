@@ -1,3 +1,4 @@
+import { heapStats } from "bun:jsc";
 import { describe, expect, test } from "bun:test";
 import { TalonCache } from "../src/talon.ts";
 
@@ -656,6 +657,22 @@ describe("references", () => {
       cache.set({}, {});
     }
   };
+
+  test("deleting entries from the middle of a queue does not use more and more memory", () => {
+    const cache = new TalonCache<number, number>({ maxEntries: 10 });
+    cache.set(-1, 0); // Stays the oldest, so every deleted entry is behind it.
+    const used = (): number => {
+      Bun.gc(true);
+      return heapStats().extraMemorySize;
+    };
+    const before = used();
+    for (let key = 0; key < 1_000_000; key++) {
+      cache.set(key, key);
+      cache.delete(key);
+    }
+    expect(used() - before).toBeLessThan(1_000_000);
+    expect([...cache]).toEqual([[-1, 0]]);
+  });
 
   test("removed values, and keys once forgotten, can be collected", async () => {
     expect(await survivors(() => {})).toEqual([1000, 1000]);
