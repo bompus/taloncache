@@ -273,12 +273,16 @@ export function renderFigure(mode: "light" | "dark", figure: Figure): string {
     const top = TOP + Math.floor(index / perBand) * bandHeight;
     const first = top + HEAD;
     const room = columnWidth - GAP;
-    const known = columns
-      .filter((other) => other === column || (column.scale && other.scale === column.scale))
-      .flatMap((other) => other.values.filter((value) => value !== undefined));
+    // Columns with a common scale also leave the same room for numbers, or their bars would not compare.
+    const group = columns.filter(
+      (other) => other === column || (column.scale && other.scale === column.scale),
+    );
+    const known = group.flatMap((other) => other.values.filter((value) => value !== undefined));
     const labels = Math.max(
-      ...column.values.map((value, row) =>
-        value === undefined ? 0 : wide(column.format(value), 12, OURS.has(rows[row]!)),
+      ...group.flatMap((other) =>
+        other.values.map((value, row) =>
+          value === undefined ? 0 : wide(other.format(value), 12, OURS.has(rows[row]!)),
+        ),
       ),
     );
     const low = Math.min(0, ...known);
