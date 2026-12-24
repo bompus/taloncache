@@ -1,6 +1,6 @@
 <h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg?v=1">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bompus/taloncache/HEAD/docs/assets/banner-dark.svg?v=1">
     <img src="docs/assets/banner-light.svg?v=1" alt="TalonCache: Fast in-memory caches for JavaScript" width="100%">
   </picture>
 </h1>
@@ -55,13 +55,11 @@ console.log(pages.has("/about"), pages.size, pages.totalSize); // true 1 15
 
 ## Install
 
-The first release is not on npm yet. After it, this will install TalonCache:
-
 ```sh
-npm install taloncache
+bun add taloncache # or: npm install taloncache
 ```
 
-It is an ES module with its own types, and has no dependencies.
+It is an ES module with its own types, and has no dependencies. It needs Bun 1.4.4 or Node.js 22, or a later version.
 
 ## Which cache to use
 
@@ -80,7 +78,7 @@ best cache differs from log to log: `LruCache` had the most hits on one of the e
 ## Hits, speed and memory
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/overview-dark.svg?v=3">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bompus/taloncache/HEAD/docs/assets/overview-dark.svg?v=3">
   <img src="docs/assets/overview-light.svg?v=3" alt="Bar charts of hits and speed with an entry limit, hits and speed with a size limit, and memory, for seven caches. TalonCache has the most extra hits against an LRU cache, 19 in 1,000 requests with an entry limit and 38 with a size limit. SieveCache and the two other SIEVE packages are the fastest with an entry limit, and SieveCache is the fastest with a size limit. TalonCache and s3-fifo-cache need the most memory for each entry." width="100%">
 </picture>
 

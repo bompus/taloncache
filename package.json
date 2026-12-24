@@ -1,7 +1,6 @@
 {
   "name": "taloncache",
   "version": "0.1.0",
-  "private": true,
   "description": "Fast in-memory caches for JavaScript with an entry or byte limit: import only the eviction algorithm you want. No dependencies.",
   "keywords": [
     "bun",
@@ -62,6 +61,7 @@
     "typescript": "7.1.2"
   },
   "engines": {
-    "bun": ">=1.4.4"
+    "bun": ">=1.4.4",
+    "node": ">=22"
   }
 }
