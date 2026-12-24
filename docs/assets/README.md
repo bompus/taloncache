@@ -17,3 +17,9 @@ Regenerate the SVG banners and `social-preview.png` (requires `rsvg-convert`, `r
 ```bash
 bun scripts/make-banners.mjs --png
 ```
+
+The charts are drawn from the results in [`bench/`](../../bench) by [`scripts/make-figures.ts`](../../scripts/make-figures.ts): `overview-*.svg` for the README, and `hits-*.svg`, `speed-*.svg` and `memory-*.svg` for the benchmarks page.
+
+```bash
+bun scripts/make-figures.ts
+```

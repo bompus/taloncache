@@ -1,15 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="308" viewBox="0 0 760 308" role="img" aria-labelledby="speed-dark-title speed-dark-desc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
-<title id="speed-dark-title">Requests per second in Node.js, with an entry limit</title><desc id="speed-dark-desc">Million requests per second, one at a time: SieveCache 16.3, LruCache 14.1, TalonCache 9.6, @httpx/sieve 16.7, @neophi/sieve-cache 16.7, lru-cache 11.1, s3-fifo-cache 10.4</desc>
-<rect width="760" height="308" rx="8" fill="#0d1117"/>
-<text x="20" y="30" font-size="16" fill="#e6edf3" font-weight="700">Requests per second in Node.js, with an entry limit</text>
-<text x="20" y="50" font-size="12" fill="#9198a1">Mean of 10 cases: 5 request logs, 2 cache sizes. 2026-12-23</text>
-<line x1="190" y1="72" x2="190" y2="270" stroke="#30363d"/>
-<text x="180" y="92" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="700">SieveCache</text><rect x="190" y="78" width="441" height="19" rx="3" fill="#2dd4bf"/><text x="637" y="92" font-size="12" fill="#e6edf3" font-weight="700">16.3</text>
-<text x="180" y="120" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="700">LruCache</text><rect x="190" y="106" width="381" height="19" rx="3" fill="#2dd4bf"/><text x="577" y="120" font-size="12" fill="#e6edf3" font-weight="700">14.1</text>
-<text x="180" y="148" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="700">TalonCache</text><rect x="190" y="134" width="259" height="19" rx="3" fill="#2dd4bf"/><text x="455" y="148" font-size="12" fill="#e6edf3" font-weight="700">9.6</text>
-<text x="180" y="176" font-size="12" fill="#9198a1" text-anchor="end">@httpx/sieve</text><rect x="190" y="162" width="450" height="19" rx="3" fill="#6e7681"/><text x="646" y="176" font-size="12" fill="#e6edf3">16.7</text>
-<text x="180" y="204" font-size="12" fill="#9198a1" text-anchor="end">@neophi/sieve-cache</text><rect x="190" y="190" width="450" height="19" rx="3" fill="#6e7681"/><text x="646" y="204" font-size="12" fill="#e6edf3">16.7</text>
-<text x="180" y="232" font-size="12" fill="#9198a1" text-anchor="end">lru-cache</text><rect x="190" y="218" width="301" height="19" rx="3" fill="#6e7681"/><text x="497" y="232" font-size="12" fill="#e6edf3">11.1</text>
-<text x="180" y="260" font-size="12" fill="#9198a1" text-anchor="end">s3-fifo-cache</text><rect x="190" y="246" width="280" height="19" rx="3" fill="#6e7681"/><text x="476" y="260" font-size="12" fill="#e6edf3">10.4</text>
-<text x="190" y="294" font-size="11" fill="#9198a1">Million requests per second, one at a time, higher is better</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="372" viewBox="0 0 760 372" role="img" aria-labelledby="speed-dark-title speed-dark-desc" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="speed-dark-title">Requests per second</title><desc id="speed-dark-desc">Node.js, entry limit, million requests/s, higher is better: SieveCache 20.0, LruCache 17.6, TalonCache 13.2, @neophi/sieve-cache 20.9, @httpx/sieve 20.6, lru-cache 13.5, s3-fifo-cache 13.3, caffeine-js not measured. Bun, entry limit, million requests/s, higher is better: SieveCache 17.5, LruCache 15.9, TalonCache 10.2, @neophi/sieve-cache 17.5, @httpx/sieve 17.0, lru-cache 12.3, s3-fifo-cache 11.5, caffeine-js not measured. Node.js, size limit, million requests/s, higher is better: SieveCache 17.0, LruCache 13.5, TalonCache 11.3, @neophi/sieve-cache no size limit, @httpx/sieve no size limit, lru-cache 9.6, s3-fifo-cache no size limit, caffeine-js 7.4. Bun, size limit, million requests/s, higher is better: SieveCache 10.8, LruCache 9.5, TalonCache 7.1, @neophi/sieve-cache no size limit, @httpx/sieve no size limit, lru-cache 8.2, s3-fifo-cache no size limit, caffeine-js 5.7.</desc>
+<rect width="760" height="372" rx="8" fill="#0d1117"/>
+<text x="20.0" y="30" font-size="16" fill="#e6edf3" font-weight="700">Requests per second</text>
+<text x="20.0" y="50" font-size="12" fill="#9198a1">One at a time. Mean of 10 cases with an entry limit, 4 with a size limit. 2026-12-24</text>
+<text x="150.0" y="129" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="700">SieveCache</text>
+<text x="150.0" y="156" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="700">LruCache</text>
+<text x="150.0" y="183" font-size="12" fill="#e6edf3" text-anchor="end" font-weight="700">TalonCache</text>
+<text x="150.0" y="210" font-size="12" fill="#9198a1" text-anchor="end">@neophi/sieve-cache</text>
+<text x="150.0" y="237" font-size="12" fill="#9198a1" text-anchor="end">@httpx/sieve</text>
+<text x="150.0" y="264" font-size="12" fill="#9198a1" text-anchor="end">lru-cache</text>
+<text x="150.0" y="291" font-size="12" fill="#9198a1" text-anchor="end">s3-fifo-cache</text>
+<text x="150.0" y="318" font-size="12" fill="#9198a1" text-anchor="end">caffeine-js</text>
+<text x="160.0" y="84" font-size="12" fill="#e6edf3" font-weight="700">Node.js, entry limit</text>
+<text x="160.0" y="100" font-size="11" fill="#9198a1">million requests/s ↑</text>
+<line x1="160.0" y1="111" x2="160.0" y2="327" stroke="#30363d"/>
+<rect x="160.0" y="116" width="94.7" height="17" rx="2" fill="#2dd4bf"/>
+<text x="259.7" y="129" font-size="12" fill="#e6edf3" font-weight="700">20.0</text>
+<rect x="160.0" y="143" width="83.2" height="17" rx="2" fill="#2dd4bf"/>
+<text x="248.2" y="156" font-size="12" fill="#e6edf3" font-weight="700">17.6</text>
+<rect x="160.0" y="170" width="62.3" height="17" rx="2" fill="#2dd4bf"/>
+<text x="227.3" y="183" font-size="12" fill="#e6edf3" font-weight="700">13.2</text>
+<rect x="160.0" y="197" width="99.0" height="17" rx="2" fill="#6e7681"/>
+<text x="264.0" y="210" font-size="12" fill="#e6edf3">20.9</text>
+<rect x="160.0" y="224" width="97.5" height="17" rx="2" fill="#6e7681"/>
+<text x="262.5" y="237" font-size="12" fill="#e6edf3">20.6</text>
+<rect x="160.0" y="251" width="63.8" height="17" rx="2" fill="#6e7681"/>
+<text x="228.8" y="264" font-size="12" fill="#e6edf3">13.5</text>
+<rect x="160.0" y="278" width="62.8" height="17" rx="2" fill="#6e7681"/>
+<text x="227.8" y="291" font-size="12" fill="#e6edf3">13.3</text>
+<text x="165.0" y="318" font-size="11" fill="#9198a1">not measured</text>
+<text x="307.0" y="84" font-size="12" fill="#e6edf3" font-weight="700">Bun, entry limit</text>
+<text x="307.0" y="100" font-size="11" fill="#9198a1">million requests/s ↑</text>
+<line x1="307.0" y1="111" x2="307.0" y2="327" stroke="#30363d"/>
+<rect x="307.0" y="116" width="83.0" height="17" rx="2" fill="#2dd4bf"/>
+<text x="395.0" y="129" font-size="12" fill="#e6edf3" font-weight="700">17.5</text>
+<rect x="307.0" y="143" width="75.3" height="17" rx="2" fill="#2dd4bf"/>
+<text x="387.3" y="156" font-size="12" fill="#e6edf3" font-weight="700">15.9</text>
+<rect x="307.0" y="170" width="48.4" height="17" rx="2" fill="#2dd4bf"/>
+<text x="360.4" y="183" font-size="12" fill="#e6edf3" font-weight="700">10.2</text>
+<rect x="307.0" y="197" width="83.1" height="17" rx="2" fill="#6e7681"/>
+<text x="395.1" y="210" font-size="12" fill="#e6edf3">17.5</text>
+<rect x="307.0" y="224" width="80.7" height="17" rx="2" fill="#6e7681"/>
+<text x="392.7" y="237" font-size="12" fill="#e6edf3">17.0</text>
+<rect x="307.0" y="251" width="58.3" height="17" rx="2" fill="#6e7681"/>
+<text x="370.3" y="264" font-size="12" fill="#e6edf3">12.3</text>
+<rect x="307.0" y="278" width="54.5" height="17" rx="2" fill="#6e7681"/>
+<text x="366.5" y="291" font-size="12" fill="#e6edf3">11.5</text>
+<text x="312.0" y="318" font-size="11" fill="#9198a1">not measured</text>
+<text x="454.0" y="84" font-size="12" fill="#e6edf3" font-weight="700">Node.js, size limit</text>
+<text x="454.0" y="100" font-size="11" fill="#9198a1">million requests/s ↑</text>
+<line x1="454.0" y1="111" x2="454.0" y2="327" stroke="#30363d"/>
+<rect x="454.0" y="116" width="80.4" height="17" rx="2" fill="#2dd4bf"/>
+<text x="539.4" y="129" font-size="12" fill="#e6edf3" font-weight="700">17.0</text>
+<rect x="454.0" y="143" width="63.7" height="17" rx="2" fill="#2dd4bf"/>
+<text x="522.7" y="156" font-size="12" fill="#e6edf3" font-weight="700">13.5</text>
+<rect x="454.0" y="170" width="53.5" height="17" rx="2" fill="#2dd4bf"/>
+<text x="512.5" y="183" font-size="12" fill="#e6edf3" font-weight="700">11.3</text>
+<text x="459.0" y="210" font-size="11" fill="#9198a1">no size limit</text>
+<text x="459.0" y="237" font-size="11" fill="#9198a1">no size limit</text>
+<rect x="454.0" y="251" width="45.4" height="17" rx="2" fill="#6e7681"/>
+<text x="504.4" y="264" font-size="12" fill="#e6edf3">9.6</text>
+<text x="459.0" y="291" font-size="11" fill="#9198a1">no size limit</text>
+<rect x="454.0" y="305" width="35.3" height="17" rx="2" fill="#6e7681"/>
+<text x="494.3" y="318" font-size="12" fill="#e6edf3">7.4</text>
+<text x="601.0" y="84" font-size="12" fill="#e6edf3" font-weight="700">Bun, size limit</text>
+<text x="601.0" y="100" font-size="11" fill="#9198a1">million requests/s ↑</text>
+<line x1="601.0" y1="111" x2="601.0" y2="327" stroke="#30363d"/>
+<rect x="601.0" y="116" width="51.2" height="17" rx="2" fill="#2dd4bf"/>
+<text x="657.2" y="129" font-size="12" fill="#e6edf3" font-weight="700">10.8</text>
+<rect x="601.0" y="143" width="45.1" height="17" rx="2" fill="#2dd4bf"/>
+<text x="651.1" y="156" font-size="12" fill="#e6edf3" font-weight="700">9.5</text>
+<rect x="601.0" y="170" width="33.8" height="17" rx="2" fill="#2dd4bf"/>
+<text x="639.8" y="183" font-size="12" fill="#e6edf3" font-weight="700">7.1</text>
+<text x="606.0" y="210" font-size="11" fill="#9198a1">no size limit</text>
+<text x="606.0" y="237" font-size="11" fill="#9198a1">no size limit</text>
+<rect x="601.0" y="251" width="38.7" height="17" rx="2" fill="#6e7681"/>
+<text x="644.7" y="264" font-size="12" fill="#e6edf3">8.2</text>
+<text x="606.0" y="291" font-size="11" fill="#9198a1">no size limit</text>
+<rect x="601.0" y="305" width="27.2" height="17" rx="2" fill="#6e7681"/>
+<text x="633.2" y="318" font-size="12" fill="#e6edf3">5.7</text>
+<rect x="160" y="347" width="10" height="10" rx="2" fill="#2dd4bf"/>
+<text x="175.0" y="356" font-size="11" fill="#9198a1">TalonCache package</text>
+<rect x="306" y="347" width="10" height="10" rx="2" fill="#6e7681"/>
+<text x="321.0" y="356" font-size="11" fill="#9198a1">other npm packages</text>
+<text x="446.0" y="356" font-size="11" fill="#9198a1">↑ higher is better</text>
 </svg>

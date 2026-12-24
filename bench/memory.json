@@ -1,0 +1,99 @@
+{
+  "about": "Median of 3 processes, in bytes, without keys and values. perEntry: a full cache of 100,000 entries, after 300,000 different keys. reserved: a cache with a limit of 1,000,000 entries that holds 100.",
+  "date": "2026-12-24",
+  "versions": {
+    "node": "26.15.1",
+    "bun": "1.5.0",
+    "@httpx/sieve": "0.2.1",
+    "@neophi/sieve-cache": "1.5.0",
+    "@skj48817/caffeine-js": "1.0.0",
+    "lru-cache": "11.6.6",
+    "s3-fifo-cache": "0.1.2"
+  },
+  "rows": [
+    {
+      "rt": "node",
+      "cache": "TalonCache",
+      "perEntry": 201.3,
+      "reserved": 14488
+    },
+    {
+      "rt": "node",
+      "cache": "SieveCache",
+      "perEntry": 98.4,
+      "reserved": 8656
+    },
+    {
+      "rt": "node",
+      "cache": "LruCache",
+      "perEntry": 97.5,
+      "reserved": 11856
+    },
+    {
+      "rt": "node",
+      "cache": "@neophi/sieve-cache",
+      "perEntry": 98.4,
+      "reserved": 25005081
+    },
+    {
+      "rt": "node",
+      "cache": "@httpx/sieve",
+      "perEntry": 100.7,
+      "reserved": 11864
+    },
+    {
+      "rt": "node",
+      "cache": "lru-cache",
+      "perEntry": 101.5,
+      "reserved": 28006120
+    },
+    {
+      "rt": "node",
+      "cache": "s3-fifo-cache",
+      "perEntry": 290.8,
+      "reserved": 14584
+    },
+    {
+      "rt": "bun",
+      "cache": "TalonCache",
+      "perEntry": 190.9,
+      "reserved": 15528
+    },
+    {
+      "rt": "bun",
+      "cache": "SieveCache",
+      "perEntry": 161.4,
+      "reserved": 14304
+    },
+    {
+      "rt": "bun",
+      "cache": "LruCache",
+      "perEntry": 160.4,
+      "reserved": 14048
+    },
+    {
+      "rt": "bun",
+      "cache": "@neophi/sieve-cache",
+      "perEntry": 161.4,
+      "reserved": 25011281
+    },
+    {
+      "rt": "bun",
+      "cache": "@httpx/sieve",
+      "perEntry": 166.2,
+      "reserved": 14272
+    },
+    {
+      "rt": "bun",
+      "cache": "lru-cache",
+      "perEntry": 164.4,
+      "reserved": 29125960
+    },
+    {
+      "rt": "bun",
+      "cache": "s3-fifo-cache",
+      "perEntry": 264.3,
+      "reserved": 17240
+    }
+  ]
+}

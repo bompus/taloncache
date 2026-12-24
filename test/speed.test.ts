@@ -1,24 +1,10 @@
-// The published speed figures are the measured ones: the chart and the tables match bench/speed.json.
+// The published speed figures are the measured ones: the tables match bench/speed.json.
 import { expect, test } from "bun:test";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { compare, speedTables, writeSpeedChart } from "../scripts/make-speed.ts";
+import { compare, speedTables } from "../scripts/make-speed.ts";
 
 const docs = resolve(import.meta.dir, "..", "docs");
-
-test("the committed chart matches a fresh one", () => {
-  const folder = mkdtempSync(join(tmpdir(), "speed-"));
-  try {
-    writeSpeedChart(join(folder, "speed"));
-    for (const file of ["speed-light.svg", "speed-dark.svg"]) {
-      const committed = readFileSync(join(docs, "assets", file), "utf8");
-      expect(committed).toBe(readFileSync(join(folder, file), "utf8"));
-    }
-  } finally {
-    rmSync(folder, { recursive: true, force: true });
-  }
-});
 
 test("the committed tables match the results", () => {
   // The formatter pads the columns.

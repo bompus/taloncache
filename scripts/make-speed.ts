@@ -1,10 +1,9 @@
-// Writes the speed chart and the speed tables in docs/benchmarks.md from bench/speed.json.
+// Writes the speed tables in docs/benchmarks.md from bench/speed.json.
 //   bun scripts/make-speed.ts
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import speed from "../bench/speed.json";
-import { writeChart } from "./make-chart.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const START = "<!-- speed tables: written by scripts/make-speed.ts -->";
@@ -118,20 +117,6 @@ export function speedTables(): string {
   ].join("\n");
 }
 
-export function writeSpeedChart(path: string): void {
-  writeChart(path, {
-    id: "speed",
-    title: "Requests per second in Node.js, with an entry limit",
-    subtitle: `Mean of ${rowsOf("node", "entry", "lru-cache").length} cases: 5 request logs, 2 cache sizes. ${speed.date}`,
-    unit: "Million requests per second, one at a time",
-    better: "higher",
-    rows: cachesOf("node", "entry").map((cache) => {
-      const value = meanRate("node", "entry", cache);
-      return { label: cache, value, text: value.toFixed(1), ours: OURS.has(cache) };
-    }),
-  });
-}
-
 if (import.meta.main) {
   const file = join(root, "docs", "benchmarks.md");
   const text = readFileSync(file, "utf8");
@@ -141,5 +126,4 @@ if (import.meta.main) {
     throw new Error(`docs/benchmarks.md needs the lines "${START}" and "${END}"`);
   }
   writeFileSync(file, `${before}${START}\n\n${speedTables()}\n\n${END}${after}`);
-  writeSpeedChart(join(root, "docs", "assets", "speed"));
 }

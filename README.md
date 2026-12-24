@@ -16,7 +16,7 @@
   <a href="#install">Install</a>&nbsp;·
   <a href="#which-cache-to-use">Choose a cache</a>&nbsp;·
   <a href="docs/guide.md">Learn how to use it</a>&nbsp;·
-  <a href="docs/benchmarks.md">Compare hits and speed</a>
+  <a href="docs/benchmarks.md">Compare hits, speed and memory</a>
 </p>
 
 TalonCache keeps values in memory and removes some of them when a limit is reached: a number of entries, a total size, or
@@ -77,19 +77,21 @@ The hits are means over eight recorded request logs from Twitter, Meta and Wikim
 best cache differs from log to log: `LruCache` had the most hits on one of the eight with an entry limit.
 [The benchmarks](docs/benchmarks.md) show each log.
 
-## Speed
+## Hits, speed and memory
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/speed-dark.svg?v=1">
-  <img src="docs/assets/speed-light.svg?v=1" alt="Bar chart of million requests per second in Node.js with an entry limit: SieveCache 16.3, LruCache 14.1, TalonCache 9.6, @httpx/sieve 16.7, @neophi/sieve-cache 16.7, lru-cache 11.1 and s3-fifo-cache 10.4." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/overview-dark.svg?v=1">
+  <img src="docs/assets/overview-light.svg?v=1" alt="Bar charts of seven caches. TalonCache has the most extra hits against an LRU cache, 19 in 1,000 requests with an entry limit and 38 with a size limit. SieveCache and the two other SIEVE packages are the fastest in Node.js and Bun. TalonCache and s3-fifo-cache need the most memory for each entry." width="100%">
 </picture>
+
+An extra hit is a miss less. If getting a missing value takes 10 ms, 38 extra hits in 1,000 requests save 380 ms.
 
 In Node.js 26.15.1, `SieveCache` handles 1.5 times as many requests per second as `lru-cache` 11.6.6, and `LruCache` 1.3
 times as many with the same hits. `SieveCache` is level with the two other SIEVE packages, which have no size limit.
 
-`TalonCache` was slower than `lru-cache` in 11 of 28 cases and never clearly faster. It had more hits in all 28, which
-makes up for the time once getting a missing value takes more than 0.02 ms, as a database or network request does.
-Measured on 2026-12-23. [The benchmarks](docs/benchmarks.md#speed) have every case, also in Bun and with a size limit.
+`TalonCache` was slower than `lru-cache` in 9 of 28 cases and faster in 2. It had more hits in all 28, which
+makes up for the time once getting a missing value takes more than 0.01 ms, as a database or network request does.
+Measured on 2026-12-24. [The benchmarks](docs/benchmarks.md) have every case, and how it was measured.
 
 ## Changing the cache
 

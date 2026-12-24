@@ -1,0 +1,2029 @@
+{
+  "about": "Hits in 1,000,000 requests. pct: cache size as a percentage of the different keys (entry) or of their total size (byte).",
+  "date": "2026-12-24",
+  "versions": {
+    "@httpx/sieve": "0.2.1",
+    "@neophi/sieve-cache": "1.5.0",
+    "@skj48817/caffeine-js": "1.0.0",
+    "lru-cache": "11.6.6",
+    "s3-fifo-cache": "0.1.2"
+  },
+  "rows": [
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "SieveCache",
+      "hits": 435446
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "TalonCache",
+      "hits": 404714
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "LruCache",
+      "hits": 470471
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "@neophi/sieve-cache",
+      "hits": 435446
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "@httpx/sieve",
+      "hits": 435446
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "lru-cache",
+      "hits": 470471
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "s3-fifo-cache",
+      "hits": 397249
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "SieveCache",
+      "hits": 809793
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "TalonCache",
+      "hits": 766710
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "LruCache",
+      "hits": 767972
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "@neophi/sieve-cache",
+      "hits": 809793
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "@httpx/sieve",
+      "hits": 809793
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "lru-cache",
+      "hits": 767972
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "s3-fifo-cache",
+      "hits": 761987
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "SieveCache",
+      "hits": 920679
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "TalonCache",
+      "hits": 920852
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "LruCache",
+      "hits": 921000
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "@neophi/sieve-cache",
+      "hits": 920679
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "@httpx/sieve",
+      "hits": 920679
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "lru-cache",
+      "hits": 921000
+    },
+    {
+      "log": "twitter26",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "s3-fifo-cache",
+      "hits": 920986
+    },
+    {
+      "log": "twitter26",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "SieveCache",
+      "hits": 429458
+    },
+    {
+      "log": "twitter26",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "TalonCache",
+      "hits": 405687
+    },
+    {
+      "log": "twitter26",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "LruCache",
+      "hits": 450854
+    },
+    {
+      "log": "twitter26",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "lru-cache",
+      "hits": 450854
+    },
+    {
+      "log": "twitter26",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "caffeine-js",
+      "hits": 436926
+    },
+    {
+      "log": "twitter26",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "SieveCache",
+      "hits": 621330
+    },
+    {
+      "log": "twitter26",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "TalonCache",
+      "hits": 761489
+    },
+    {
+      "log": "twitter26",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "LruCache",
+      "hits": 509419
+    },
+    {
+      "log": "twitter26",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "lru-cache",
+      "hits": 509419
+    },
+    {
+      "log": "twitter26",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "caffeine-js",
+      "hits": 630711
+    },
+    {
+      "log": "twitter26",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "SieveCache",
+      "hits": 920572
+    },
+    {
+      "log": "twitter26",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "TalonCache",
+      "hits": 920872
+    },
+    {
+      "log": "twitter26",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "LruCache",
+      "hits": 920952
+    },
+    {
+      "log": "twitter26",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "lru-cache",
+      "hits": 920952
+    },
+    {
+      "log": "twitter26",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "caffeine-js",
+      "hits": 919562
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "SieveCache",
+      "hits": 503429
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "TalonCache",
+      "hits": 518513
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "LruCache",
+      "hits": 496170
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "@neophi/sieve-cache",
+      "hits": 503429
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "@httpx/sieve",
+      "hits": 503429
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "lru-cache",
+      "hits": 496170
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "s3-fifo-cache",
+      "hits": 501316
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "SieveCache",
+      "hits": 673544
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "TalonCache",
+      "hits": 702655
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "LruCache",
+      "hits": 656626
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "@neophi/sieve-cache",
+      "hits": 673544
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "@httpx/sieve",
+      "hits": 673544
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "lru-cache",
+      "hits": 656626
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "s3-fifo-cache",
+      "hits": 683097
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "SieveCache",
+      "hits": 800151
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "TalonCache",
+      "hits": 810917
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "LruCache",
+      "hits": 791151
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "@neophi/sieve-cache",
+      "hits": 800151
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "@httpx/sieve",
+      "hits": 800151
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "lru-cache",
+      "hits": 791151
+    },
+    {
+      "log": "twitter52",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "s3-fifo-cache",
+      "hits": 806446
+    },
+    {
+      "log": "twitter52",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "SieveCache",
+      "hits": 506732
+    },
+    {
+      "log": "twitter52",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "TalonCache",
+      "hits": 533240
+    },
+    {
+      "log": "twitter52",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "LruCache",
+      "hits": 491265
+    },
+    {
+      "log": "twitter52",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "lru-cache",
+      "hits": 491265
+    },
+    {
+      "log": "twitter52",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "caffeine-js",
+      "hits": 527010
+    },
+    {
+      "log": "twitter52",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "SieveCache",
+      "hits": 667820
+    },
+    {
+      "log": "twitter52",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "TalonCache",
+      "hits": 699608
+    },
+    {
+      "log": "twitter52",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "LruCache",
+      "hits": 652434
+    },
+    {
+      "log": "twitter52",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "lru-cache",
+      "hits": 652434
+    },
+    {
+      "log": "twitter52",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "caffeine-js",
+      "hits": 699408
+    },
+    {
+      "log": "twitter52",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "SieveCache",
+      "hits": 798660
+    },
+    {
+      "log": "twitter52",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "TalonCache",
+      "hits": 808983
+    },
+    {
+      "log": "twitter52",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "LruCache",
+      "hits": 788162
+    },
+    {
+      "log": "twitter52",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "lru-cache",
+      "hits": 788162
+    },
+    {
+      "log": "twitter52",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "caffeine-js",
+      "hits": 801607
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "SieveCache",
+      "hits": 527786
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "TalonCache",
+      "hits": 528350
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "LruCache",
+      "hits": 527786
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "@neophi/sieve-cache",
+      "hits": 527786
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "@httpx/sieve",
+      "hits": 527786
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "lru-cache",
+      "hits": 527786
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "s3-fifo-cache",
+      "hits": 527786
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "SieveCache",
+      "hits": 576744
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "TalonCache",
+      "hits": 581850
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "LruCache",
+      "hits": 557827
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "@neophi/sieve-cache",
+      "hits": 576744
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "@httpx/sieve",
+      "hits": 576744
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "lru-cache",
+      "hits": 557827
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "s3-fifo-cache",
+      "hits": 582350
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "SieveCache",
+      "hits": 703781
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "TalonCache",
+      "hits": 712786
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "LruCache",
+      "hits": 677784
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "@neophi/sieve-cache",
+      "hits": 703781
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "@httpx/sieve",
+      "hits": 703781
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "lru-cache",
+      "hits": 677784
+    },
+    {
+      "log": "metakv1",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "s3-fifo-cache",
+      "hits": 711105
+    },
+    {
+      "log": "metakv1",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "SieveCache",
+      "hits": 533386
+    },
+    {
+      "log": "metakv1",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "TalonCache",
+      "hits": 560697
+    },
+    {
+      "log": "metakv1",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "LruCache",
+      "hits": 527742
+    },
+    {
+      "log": "metakv1",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "lru-cache",
+      "hits": 527742
+    },
+    {
+      "log": "metakv1",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "caffeine-js",
+      "hits": 538637
+    },
+    {
+      "log": "metakv1",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "SieveCache",
+      "hits": 595517
+    },
+    {
+      "log": "metakv1",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "TalonCache",
+      "hits": 647277
+    },
+    {
+      "log": "metakv1",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "LruCache",
+      "hits": 569310
+    },
+    {
+      "log": "metakv1",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "lru-cache",
+      "hits": 569310
+    },
+    {
+      "log": "metakv1",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "caffeine-js",
+      "hits": 605846
+    },
+    {
+      "log": "metakv1",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "SieveCache",
+      "hits": 719325
+    },
+    {
+      "log": "metakv1",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "TalonCache",
+      "hits": 734906
+    },
+    {
+      "log": "metakv1",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "LruCache",
+      "hits": 687086
+    },
+    {
+      "log": "metakv1",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "lru-cache",
+      "hits": 687086
+    },
+    {
+      "log": "metakv1",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "caffeine-js",
+      "hits": 714867
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "SieveCache",
+      "hits": 558805
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "TalonCache",
+      "hits": 564806
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "LruCache",
+      "hits": 557587
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "@neophi/sieve-cache",
+      "hits": 558805
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "@httpx/sieve",
+      "hits": 558805
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "lru-cache",
+      "hits": 557587
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "s3-fifo-cache",
+      "hits": 559675
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "SieveCache",
+      "hits": 611275
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "TalonCache",
+      "hits": 617138
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "LruCache",
+      "hits": 596557
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "@neophi/sieve-cache",
+      "hits": 611275
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "@httpx/sieve",
+      "hits": 611275
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "lru-cache",
+      "hits": 596557
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "s3-fifo-cache",
+      "hits": 615479
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "SieveCache",
+      "hits": 711172
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "TalonCache",
+      "hits": 717093
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "LruCache",
+      "hits": 690677
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "@neophi/sieve-cache",
+      "hits": 711172
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "@httpx/sieve",
+      "hits": 711172
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "lru-cache",
+      "hits": 690677
+    },
+    {
+      "log": "metakv2",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "s3-fifo-cache",
+      "hits": 715606
+    },
+    {
+      "log": "metakv2",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "SieveCache",
+      "hits": 558284
+    },
+    {
+      "log": "metakv2",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "TalonCache",
+      "hits": 582460
+    },
+    {
+      "log": "metakv2",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "LruCache",
+      "hits": 557481
+    },
+    {
+      "log": "metakv2",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "lru-cache",
+      "hits": 557481
+    },
+    {
+      "log": "metakv2",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "caffeine-js",
+      "hits": 547357
+    },
+    {
+      "log": "metakv2",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "SieveCache",
+      "hits": 600961
+    },
+    {
+      "log": "metakv2",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "TalonCache",
+      "hits": 638743
+    },
+    {
+      "log": "metakv2",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "LruCache",
+      "hits": 592474
+    },
+    {
+      "log": "metakv2",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "lru-cache",
+      "hits": 592474
+    },
+    {
+      "log": "metakv2",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "caffeine-js",
+      "hits": 605110
+    },
+    {
+      "log": "metakv2",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "SieveCache",
+      "hits": 700194
+    },
+    {
+      "log": "metakv2",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "TalonCache",
+      "hits": 719154
+    },
+    {
+      "log": "metakv2",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "LruCache",
+      "hits": 686428
+    },
+    {
+      "log": "metakv2",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "lru-cache",
+      "hits": 686428
+    },
+    {
+      "log": "metakv2",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "caffeine-js",
+      "hits": 702231
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "SieveCache",
+      "hits": 480814
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "TalonCache",
+      "hits": 482584
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "LruCache",
+      "hits": 483158
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "@neophi/sieve-cache",
+      "hits": 480814
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "@httpx/sieve",
+      "hits": 480814
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "lru-cache",
+      "hits": 483158
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "s3-fifo-cache",
+      "hits": 479551
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "SieveCache",
+      "hits": 533550
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "TalonCache",
+      "hits": 538200
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "LruCache",
+      "hits": 524651
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "@neophi/sieve-cache",
+      "hits": 533550
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "@httpx/sieve",
+      "hits": 533550
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "lru-cache",
+      "hits": 524651
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "s3-fifo-cache",
+      "hits": 536568
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "SieveCache",
+      "hits": 577747
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "TalonCache",
+      "hits": 578476
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "LruCache",
+      "hits": 577711
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "@neophi/sieve-cache",
+      "hits": 577747
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "@httpx/sieve",
+      "hits": 577747
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "lru-cache",
+      "hits": 577711
+    },
+    {
+      "log": "metacdn1",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "s3-fifo-cache",
+      "hits": 578421
+    },
+    {
+      "log": "metacdn1",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "SieveCache",
+      "hits": 457117
+    },
+    {
+      "log": "metacdn1",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "TalonCache",
+      "hits": 465338
+    },
+    {
+      "log": "metacdn1",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "LruCache",
+      "hits": 459936
+    },
+    {
+      "log": "metacdn1",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "lru-cache",
+      "hits": 459936
+    },
+    {
+      "log": "metacdn1",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "caffeine-js",
+      "hits": 454645
+    },
+    {
+      "log": "metacdn1",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "SieveCache",
+      "hits": 501891
+    },
+    {
+      "log": "metacdn1",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "TalonCache",
+      "hits": 520929
+    },
+    {
+      "log": "metacdn1",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "LruCache",
+      "hits": 509077
+    },
+    {
+      "log": "metacdn1",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "lru-cache",
+      "hits": 509077
+    },
+    {
+      "log": "metacdn1",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "caffeine-js",
+      "hits": 511650
+    },
+    {
+      "log": "metacdn1",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "SieveCache",
+      "hits": 567011
+    },
+    {
+      "log": "metacdn1",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "TalonCache",
+      "hits": 571338
+    },
+    {
+      "log": "metacdn1",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "LruCache",
+      "hits": 573928
+    },
+    {
+      "log": "metacdn1",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "lru-cache",
+      "hits": 573928
+    },
+    {
+      "log": "metacdn1",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "caffeine-js",
+      "hits": 569484
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "SieveCache",
+      "hits": 248855
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "TalonCache",
+      "hits": 249000
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "LruCache",
+      "hits": 262442
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "@neophi/sieve-cache",
+      "hits": 248855
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "@httpx/sieve",
+      "hits": 248855
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "lru-cache",
+      "hits": 262442
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "s3-fifo-cache",
+      "hits": 256624
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "SieveCache",
+      "hits": 309179
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "TalonCache",
+      "hits": 309457
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "LruCache",
+      "hits": 312667
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "@neophi/sieve-cache",
+      "hits": 309179
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "@httpx/sieve",
+      "hits": 309179
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "lru-cache",
+      "hits": 312667
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "s3-fifo-cache",
+      "hits": 309585
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "SieveCache",
+      "hits": 356372
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "TalonCache",
+      "hits": 357982
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "LruCache",
+      "hits": 351908
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "@neophi/sieve-cache",
+      "hits": 356372
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "@httpx/sieve",
+      "hits": 356372
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "lru-cache",
+      "hits": 351908
+    },
+    {
+      "log": "metacdn2",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "s3-fifo-cache",
+      "hits": 357992
+    },
+    {
+      "log": "metacdn2",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "SieveCache",
+      "hits": 192090
+    },
+    {
+      "log": "metacdn2",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "TalonCache",
+      "hits": 204008
+    },
+    {
+      "log": "metacdn2",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "LruCache",
+      "hits": 189734
+    },
+    {
+      "log": "metacdn2",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "lru-cache",
+      "hits": 189734
+    },
+    {
+      "log": "metacdn2",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "caffeine-js",
+      "hits": 215856
+    },
+    {
+      "log": "metacdn2",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "SieveCache",
+      "hits": 291829
+    },
+    {
+      "log": "metacdn2",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "TalonCache",
+      "hits": 297486
+    },
+    {
+      "log": "metacdn2",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "LruCache",
+      "hits": 302602
+    },
+    {
+      "log": "metacdn2",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "lru-cache",
+      "hits": 302602
+    },
+    {
+      "log": "metacdn2",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "caffeine-js",
+      "hits": 290681
+    },
+    {
+      "log": "metacdn2",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "SieveCache",
+      "hits": 341960
+    },
+    {
+      "log": "metacdn2",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "TalonCache",
+      "hits": 346290
+    },
+    {
+      "log": "metacdn2",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "LruCache",
+      "hits": 347781
+    },
+    {
+      "log": "metacdn2",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "lru-cache",
+      "hits": 347781
+    },
+    {
+      "log": "metacdn2",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "caffeine-js",
+      "hits": 341352
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "SieveCache",
+      "hits": 82814
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "TalonCache",
+      "hits": 96713
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "LruCache",
+      "hits": 33699
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "@neophi/sieve-cache",
+      "hits": 82814
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "@httpx/sieve",
+      "hits": 82814
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "lru-cache",
+      "hits": 33699
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "s3-fifo-cache",
+      "hits": 95829
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "SieveCache",
+      "hits": 146126
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "TalonCache",
+      "hits": 165716
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "LruCache",
+      "hits": 105414
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "@neophi/sieve-cache",
+      "hits": 146126
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "@httpx/sieve",
+      "hits": 146126
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "lru-cache",
+      "hits": 105414
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "s3-fifo-cache",
+      "hits": 165386
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "SieveCache",
+      "hits": 268023
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "TalonCache",
+      "hits": 282207
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "LruCache",
+      "hits": 230542
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "@neophi/sieve-cache",
+      "hits": 268023
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "@httpx/sieve",
+      "hits": 268023
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "lru-cache",
+      "hits": 230542
+    },
+    {
+      "log": "wikimedia",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "s3-fifo-cache",
+      "hits": 282208
+    },
+    {
+      "log": "wikimedia",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "SieveCache",
+      "hits": 91246
+    },
+    {
+      "log": "wikimedia",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "TalonCache",
+      "hits": 115415
+    },
+    {
+      "log": "wikimedia",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "LruCache",
+      "hits": 39992
+    },
+    {
+      "log": "wikimedia",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "lru-cache",
+      "hits": 39992
+    },
+    {
+      "log": "wikimedia",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "caffeine-js",
+      "hits": 119587
+    },
+    {
+      "log": "wikimedia",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "SieveCache",
+      "hits": 165514
+    },
+    {
+      "log": "wikimedia",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "TalonCache",
+      "hits": 184808
+    },
+    {
+      "log": "wikimedia",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "LruCache",
+      "hits": 113345
+    },
+    {
+      "log": "wikimedia",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "lru-cache",
+      "hits": 113345
+    },
+    {
+      "log": "wikimedia",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "caffeine-js",
+      "hits": 178520
+    },
+    {
+      "log": "wikimedia",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "SieveCache",
+      "hits": 282154
+    },
+    {
+      "log": "wikimedia",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "TalonCache",
+      "hits": 296055
+    },
+    {
+      "log": "wikimedia",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "LruCache",
+      "hits": 241876
+    },
+    {
+      "log": "wikimedia",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "lru-cache",
+      "hits": 241876
+    },
+    {
+      "log": "wikimedia",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "caffeine-js",
+      "hits": 271035
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "SieveCache",
+      "hits": 54670
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "TalonCache",
+      "hits": 65061
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "LruCache",
+      "hits": 37390
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "@neophi/sieve-cache",
+      "hits": 54670
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "@httpx/sieve",
+      "hits": 54670
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "lru-cache",
+      "hits": 37390
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 0.1,
+      "cache": "s3-fifo-cache",
+      "hits": 61752
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "SieveCache",
+      "hits": 132661
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "TalonCache",
+      "hits": 150048
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "LruCache",
+      "hits": 96789
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "@neophi/sieve-cache",
+      "hits": 132661
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "@httpx/sieve",
+      "hits": 132661
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "lru-cache",
+      "hits": 96789
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 1,
+      "cache": "s3-fifo-cache",
+      "hits": 149998
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "SieveCache",
+      "hits": 304316
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "TalonCache",
+      "hits": 327320
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "LruCache",
+      "hits": 267514
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "@neophi/sieve-cache",
+      "hits": 304316
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "@httpx/sieve",
+      "hits": 304316
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "lru-cache",
+      "hits": 267514
+    },
+    {
+      "log": "wikitext",
+      "mode": "entry",
+      "pct": 10,
+      "cache": "s3-fifo-cache",
+      "hits": 326378
+    },
+    {
+      "log": "wikitext",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "SieveCache",
+      "hits": 50116
+    },
+    {
+      "log": "wikitext",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "TalonCache",
+      "hits": 55782
+    },
+    {
+      "log": "wikitext",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "LruCache",
+      "hits": 34342
+    },
+    {
+      "log": "wikitext",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "lru-cache",
+      "hits": 34342
+    },
+    {
+      "log": "wikitext",
+      "mode": "byte",
+      "pct": 0.1,
+      "cache": "caffeine-js",
+      "hits": 51546
+    },
+    {
+      "log": "wikitext",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "SieveCache",
+      "hits": 113940
+    },
+    {
+      "log": "wikitext",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "TalonCache",
+      "hits": 128992
+    },
+    {
+      "log": "wikitext",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "LruCache",
+      "hits": 85684
+    },
+    {
+      "log": "wikitext",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "lru-cache",
+      "hits": 85684
+    },
+    {
+      "log": "wikitext",
+      "mode": "byte",
+      "pct": 1,
+      "cache": "caffeine-js",
+      "hits": 119447
+    },
+    {
+      "log": "wikitext",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "SieveCache",
+      "hits": 277943
+    },
+    {
+      "log": "wikitext",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "TalonCache",
+      "hits": 295855
+    },
+    {
+      "log": "wikitext",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "LruCache",
+      "hits": 248874
+    },
+    {
+      "log": "wikitext",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "lru-cache",
+      "hits": 248874
+    },
+    {
+      "log": "wikitext",
+      "mode": "byte",
+      "pct": 10,
+      "cache": "caffeine-js",
+      "hits": 254106
+    }
+  ]
+}
