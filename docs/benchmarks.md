@@ -175,6 +175,10 @@ is the geometric mean over all cases.
   Node.js and faster in 3. In Bun it was slower in 8 of 10. On these logs it had more hits than `lru-cache` and
   `SieveCache` in every case. Against either one, the extra hits make up for the extra time once a miss costs more than
   0.01 ms, and in most cases far less.
+- **Bun is faster with few entries and slower with many.** With an entry limit of 1%, our three caches were clearly
+  faster in Bun than in Node.js in 14 of 15 cases. With a limit of 10% of the keys or of their size, they were clearly
+  slower in 20 of 27 cases and clearly faster in none. With an entry limit this is reported as
+  [oven-sh/bun#51220](https://github.com/oven-sh/bun/issues/51220), which is also a possible cause with a size limit.
 - **The runs of a cache differed by 7 to 8%** in a typical case, so smaller differences are often not clear.
 
 ### How speed was measured
@@ -214,7 +218,9 @@ What each cache needs for itself, without the keys and values.
 - **A high limit costs nothing until it is used.** All caches here except `lru-cache` and `@neophi/sieve-cache` start
   small and grow.
 - **The number changes with the size of the cache,** because a `Map` and arrays grow in steps. A `Map` grows at other
-  sizes in Bun than in Node.js, so the difference between the two is larger at some limits and gone at others.
+  sizes in Bun than in Node.js, so the difference between the two is larger at some limits and gone at others. At
+  100,000 entries, the extra memory of `LruCache` and `SieveCache` in Bun is that of their `Map`, reported as
+  [oven-sh/bun#51761](https://github.com/oven-sh/bun/issues/51761).
 
 ### How memory was measured
 
