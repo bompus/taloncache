@@ -69,7 +69,7 @@ The table goes from most to fewest hits. A hit is a request that finds its value
 
 | Cache            | Use it when                                                                     | Hits, entry limit ↑ | Hits, size limit ↑ | Minified, gzip |
 | ---------------- | ------------------------------------------------------------------------------- | ------------------- | ------------------ | -------------- |
-| **`TalonCache`** | getting a value again is slow, so each extra hit counts                         | 47.7%               | 47.9%              | 1.4 kB         |
+| **`TalonCache`** | getting a value again is slow, so each extra hit counts                         | 47.7%               | 47.9%              | 1.6 kB         |
 | **`SieveCache`** | values are quick to get again, so the cache itself should take little time      | 47.2%               | 45.8%              | 1.0 kB         |
 | **`LruCache`**   | the least recently used entry must go first, for example to replace another LRU | 45.8%               | 44.1%              | 1.0 kB         |
 
@@ -107,7 +107,8 @@ console.log(users.get(7)?.name, users.get(8)); // Ann undefined
 
 ## Development
 
-To set up, test and send a change, see [CONTRIBUTING.md](CONTRIBUTING.md).
+To set up, test and send a change, see [CONTRIBUTING.md](CONTRIBUTING.md). The [design notes](docs/design.md) say why
+the caches are built the way they are.
 
 ## Sponsoring
 
