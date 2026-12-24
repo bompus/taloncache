@@ -44,6 +44,8 @@ interface Figure {
   /** Drawn side by side, `perBand` at a time, and then in a new band below. */
   columns: Column[];
   perBand: number;
+  /** A heading for each band. A band with a heading leaves out the rows that have no value in it. */
+  bands?: string[];
   width: number;
 }
 
@@ -105,21 +107,22 @@ export function figures(): Figure[] {
     missing: mode === "entry" ? "not measured" : "no size limit",
     scale: "speed",
   });
-  const hitsColumn = (mode: "entry" | "byte"): Column => ({
-    title: `Hits, ${mode === "entry" ? "entry" : "size"} limit`,
-    unit: "extra per 1,000 requests",
+  const overviewHits = (mode: "entry" | "byte"): Column => ({
+    title: "Extra hits",
+    unit: "per 1,000 requests",
     better: "higher",
     values: byHits.map((cache) => extraHits(mode, cache)),
     format: signed,
     missing: "no size limit",
     scale: "hits",
   });
-  const overviewSpeed = (runtime: "node" | "bun"): Column => ({
+  const overviewSpeed = (runtime: "node" | "bun", mode: "entry" | "byte"): Column => ({
     title: `Speed, ${RUNTIMES[runtime]}`,
     unit: "million requests/s",
     better: "higher",
-    values: byHits.map((cache) => speedOf(runtime, "entry", cache)),
+    values: byHits.map((cache) => speedOf(runtime, mode, cache)),
     format: (value) => value.toFixed(1),
+    missing: "no size limit",
     scale: "speed",
   });
   const overviewMemory = (runtime: "node" | "bun"): Column => ({
@@ -150,16 +153,23 @@ export function figures(): Figure[] {
     {
       id: "overview",
       title: "More hits, more speed or less memory",
-      subtitle: `Extra hits compared with an LRU cache of the same size. Speed with an entry limit. ${speed.date}`,
+      subtitle: `Extra hits are compared with an LRU cache of the same size. ${speed.date}`,
       rows: byHits,
       perBand: 3,
+      bands: [
+        "With a limit on the number of entries",
+        "With a limit on the total size (three of the packages have no such limit)",
+        "Memory the cache needs for itself, with a limit on the number of entries",
+      ],
       width: 660,
       columns: [
-        hitsColumn("entry"),
-        overviewSpeed("node"),
+        overviewHits("entry"),
+        overviewSpeed("node", "entry"),
+        overviewSpeed("bun", "entry"),
+        overviewHits("byte"),
+        overviewSpeed("node", "byte"),
+        overviewSpeed("bun", "byte"),
         overviewMemory("node"),
-        hitsColumn("byte"),
-        overviewSpeed("bun"),
         overviewMemory("bun"),
       ],
     },
@@ -221,6 +231,7 @@ const TOP = 72;
 const HEAD = 44;
 const ROW = 27;
 const BAR = 17;
+const BAND_TITLE = 36;
 
 const escape = (value: string): string =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -228,9 +239,20 @@ const escape = (value: string): string =>
 export function renderFigure(mode: "light" | "dark", figure: Figure): string {
   const { id, title, subtitle, rows, columns, perBand, width: total } = figure;
   const theme = CHART_THEMES[mode];
-  const bands = Math.ceil(columns.length / perBand);
-  const bandHeight = HEAD + rows.length * ROW + 14;
-  const height = TOP + bands * bandHeight + 26;
+  let bottom = TOP;
+  const bands = Array.from({ length: Math.ceil(columns.length / perBand) }, (_, band) => {
+    const heading = figure.bands?.[band];
+    const own = columns.slice(band * perBand, (band + 1) * perBand);
+    const shown = rows
+      .map((_name, row) => row)
+      .filter(
+        (row) => heading === undefined || own.some((column) => column.values[row] !== undefined),
+      );
+    const top = bottom + (heading === undefined ? 0 : BAND_TITLE);
+    bottom = top + HEAD + shown.length * ROW + 14;
+    return { heading, shown, top };
+  });
+  const height = bottom + 26;
   const columnWidth = (total - LABELS - 12) / perBand;
   const wide = (text: string, size: number, bold: boolean): number =>
     Math.ceil(estimateTextWidth(text, size, bold ? 700 : 400));
@@ -259,10 +281,17 @@ export function renderFigure(mode: "light" | "dark", figure: Figure): string {
   ];
   // A column of logs has no cache of ours to pick out: there, every bar is one of ours.
   const isOurs = (row: string): boolean => OURS.has(row) || Object.values(LOGS).includes(row);
-  for (let band = 0; band < bands; band++) {
-    rows.forEach((row, index) => {
+  for (const { heading, shown, top } of bands) {
+    if (heading !== undefined) {
+      parts.push(
+        text(20, top - 16, 13, theme.text, heading, total - 40, { bold: true }),
+        `<line x1="20" y1="${top - 8}" x2="${total - 20}" y2="${top - 8}" stroke="${theme.grid}"/>`,
+      );
+    }
+    shown.forEach((rowIndex, index) => {
+      const row = rows[rowIndex]!;
       const bold = OURS.has(row);
-      const y = TOP + band * bandHeight + HEAD + index * ROW + 13;
+      const y = top + HEAD + index * ROW + 13;
       const fill = bold ? theme.text : theme.muted;
       parts.push(text(LABELS - 10, y, 12, fill, row, LABELS - 14, { bold, end: true }));
     });
@@ -270,7 +299,7 @@ export function renderFigure(mode: "light" | "dark", figure: Figure): string {
 
   columns.forEach((column, index) => {
     const left = LABELS + (index % perBand) * columnWidth;
-    const top = TOP + Math.floor(index / perBand) * bandHeight;
+    const { shown, top } = bands[Math.floor(index / perBand)]!;
     const first = top + HEAD;
     const room = columnWidth - GAP;
     // Columns with a common scale also leave the same room for numbers, or their bars would not compare.
@@ -293,10 +322,11 @@ export function renderFigure(mode: "light" | "dark", figure: Figure): string {
     parts.push(
       text(left, top + 12, 12, theme.text, column.title, room, { bold: true }),
       text(left, top + 28, 11, theme.muted, `${column.unit} ${arrow}`, room),
-      `<line x1="${zero.toFixed(1)}" y1="${first - 5}" x2="${zero.toFixed(1)}" y2="${first + rows.length * ROW - 5}" stroke="${theme.grid}"/>`,
+      `<line x1="${zero.toFixed(1)}" y1="${first - 5}" x2="${zero.toFixed(1)}" y2="${first + shown.length * ROW - 5}" stroke="${theme.grid}"/>`,
     );
-    column.values.forEach((value, row) => {
-      const y = first + row * ROW;
+    shown.forEach((row, index) => {
+      const value = column.values[row];
+      const y = first + index * ROW;
       if (value === undefined) {
         parts.push(text(zero + 5, y + 13, 11, theme.muted, column.missing ?? "", room));
         return;
@@ -354,14 +384,15 @@ ${parts.join("\n")}
 }
 
 /** The whole chart as a sentence for each column, for people who cannot see it. */
-export function describe({ rows, columns }: Figure): string {
+export function describe({ rows, columns, bands, perBand }: Figure): string {
   return columns
-    .map((column) => {
+    .map((column, index) => {
+      const heading = index % perBand === 0 ? bands?.[index / perBand] : undefined;
       const values = column.values.map(
         (value, row) =>
           `${rows[row]} ${value === undefined ? column.missing : column.format(value)}`,
       );
-      return `${column.title}, ${column.unit}, ${column.better} is better: ${values.join(", ")}.`;
+      return `${heading === undefined ? "" : `${heading}. `}${column.title}, ${column.unit}, ${column.better} is better: ${values.join(", ")}.`;
     })
     .join(" ");
 }

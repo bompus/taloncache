@@ -80,8 +80,8 @@ best cache differs from log to log: `LruCache` had the most hits on one of the e
 ## Hits, speed and memory
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/overview-dark.svg?v=1">
-  <img src="docs/assets/overview-light.svg?v=1" alt="Bar charts of seven caches. TalonCache has the most extra hits against an LRU cache, 19 in 1,000 requests with an entry limit and 38 with a size limit. SieveCache and the two other SIEVE packages are the fastest in Node.js and Bun. TalonCache and s3-fifo-cache need the most memory for each entry." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/overview-dark.svg?v=2">
+  <img src="docs/assets/overview-light.svg?v=2" alt="Bar charts of hits and speed with an entry limit, hits and speed with a size limit, and memory, for seven caches. TalonCache has the most extra hits against an LRU cache, 19 in 1,000 requests with an entry limit and 38 with a size limit. SieveCache and the two other SIEVE packages are the fastest with an entry limit, and SieveCache is the fastest with a size limit. TalonCache and s3-fifo-cache need the most memory for each entry." width="100%">
 </picture>
 
 An extra hit is a miss less. If getting a missing value takes 10 ms, 38 extra hits in 1,000 requests save 380 ms.
