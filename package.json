@@ -1,6 +1,6 @@
 {
   "name": "taloncache",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "Fast in-memory caches for JavaScript with an entry or byte limit: import only the eviction algorithm you want. No dependencies.",
   "keywords": [
@@ -10,7 +10,6 @@
     "in-memory-cache",
     "lru-cache",
     "nodejs",
-    "s3-fifo",
     "sieve",
     "typescript",
     "zero-dependency"
