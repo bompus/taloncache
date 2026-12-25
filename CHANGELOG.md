@@ -5,6 +5,7 @@
 ### Added
 
 - The documentation has an overview, a first-cache page and a troubleshooting page.
+- The documentation is also a website: [docs.bompus.com/taloncache](https://docs.bompus.com/taloncache/).
 
 ## 0.1.0 - 2026-12-24
 

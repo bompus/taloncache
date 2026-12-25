@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <a href="https://docs.bompus.com/taloncache/">Documentation</a>&nbsp;·
   <a href="#install">Install</a>&nbsp;·
   <a href="#which-cache-to-use">Choose a cache</a>&nbsp;·
   <a href="docs/guide.md">Learn how to use it</a>&nbsp;·
@@ -111,7 +112,7 @@ console.log(users.get(7)?.name, users.get(8)); // Ann undefined
 
 ## Documentation
 
-[The documentation overview](docs/README.md) lists every page: a first cache, the guide, troubleshooting, the benchmarks
+Read it on [docs.bompus.com](https://docs.bompus.com/taloncache/), with search, or here: the [overview](docs/README.md) lists every page: a first cache, the guide, troubleshooting, the benchmarks
 and the design notes.
 
 ## Development
