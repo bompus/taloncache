@@ -75,7 +75,7 @@ function details(runtime: string, mode: string): string[] {
   const caches = cachesOf(runtime, mode);
   const cells = rowsOf(runtime, mode, "lru-cache");
   return [
-    `| Log, cache size | ${caches.join(" | ")} |`,
+    `| Log, cache size ↑ | ${caches.join(" | ")} |`,
     `| --- | ${caches.map(() => "---:").join(" | ")} |`,
     ...cells.map(({ t, pct }) => {
       const values = caches.map((cache) => {

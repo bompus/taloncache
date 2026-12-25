@@ -12,7 +12,7 @@ The share of requests that found their value in the cache, in percent. For each 
 
 **Entry limit**
 
-| Log             | `TalonCache` | `SieveCache` | `LruCache` |
+| Hits, % ↑       | `TalonCache` | `SieveCache` | `LruCache` |
 | --------------- | -----------: | -----------: | ---------: |
 | Twitter 26      |         69.7 |     **72.2** |       72.0 |
 | Twitter 52      |     **67.7** |         65.9 |       64.8 |
@@ -26,7 +26,7 @@ The share of requests that found their value in the cache, in percent. For each 
 
 **Size limit**
 
-| Log             | `TalonCache` | `TalonCache`, `favor: "bytes"` | `SieveCache` | `LruCache` |
+| Hits, % ↑       | `TalonCache` | `TalonCache`, `favor: "bytes"` | `SieveCache` | `LruCache` |
 | --------------- | -----------: | -----------------------------: | -----------: | ---------: |
 | Twitter 26      |     **69.6** |                           64.8 |         65.7 |       62.7 |
 | Twitter 52      |     **68.1** |                           67.1 |         65.8 |       64.4 |
@@ -118,7 +118,7 @@ is the geometric mean over all cases.
 
 **Node.js 26.15.1, entry limit**
 
-| Log, cache size      |       SieveCache |         LruCache |       TalonCache | @neophi/sieve-cache |     @httpx/sieve |    s3-fifo-cache |        lru-cache |
+| Log, cache size ↑    |       SieveCache |         LruCache |       TalonCache | @neophi/sieve-cache |     @httpx/sieve |    s3-fifo-cache |        lru-cache |
 | -------------------- | ---------------: | ---------------: | ---------------: | ------------------: | ---------------: | ---------------: | ---------------: |
 | Zipf, 1%             | 22.8 [21.6–24.7] | 18.1 [17.6–20.1] | 16.4 [15.7–18.4] |    23.9 [23.1–25.9] | 23.8 [23.4–25.8] | 15.5 [14.8–18.1] | 14.6 [14.3–16.3] |
 | Zipf, 10%            | 22.8 [19.3–23.2] | 18.2 [14.5–18.6] | 14.8 [10.8–15.8] |    23.2 [20.5–23.3] | 23.3 [20.2–23.6] | 14.0 [11.4–14.8] | 13.8 [11.3–14.3] |
@@ -133,7 +133,7 @@ is the geometric mean over all cases.
 
 **Node.js 26.15.1, size limit**
 
-| Log, cache size      |       SieveCache |         LruCache |       TalonCache |        lru-cache |      caffeine-js |
+| Log, cache size ↑    |       SieveCache |         LruCache |       TalonCache |        lru-cache |      caffeine-js |
 | -------------------- | ---------------: | ---------------: | ---------------: | ---------------: | ---------------: |
 | Twitter 52, 10%      | 30.5 [27.8–31.5] | 27.1 [24.8–28.2] | 21.5 [18.9–23.2] | 18.4 [16.8–18.9] | 13.1 [11.8–13.4] |
 | Meta KV 1, 10%       | 29.0 [28.2–31.3] | 24.1 [23.8–26.4] | 20.1 [19.0–22.9] | 16.4 [16.1–17.7] | 12.5 [12.0–13.2] |
@@ -142,7 +142,7 @@ is the geometric mean over all cases.
 
 **Bun 1.5.0, entry limit**
 
-| Log, cache size      |       SieveCache |         LruCache |       TalonCache | @neophi/sieve-cache |     @httpx/sieve |        lru-cache |    s3-fifo-cache |
+| Log, cache size ↑    |       SieveCache |         LruCache |       TalonCache | @neophi/sieve-cache |     @httpx/sieve |        lru-cache |    s3-fifo-cache |
 | -------------------- | ---------------: | ---------------: | ---------------: | ------------------: | ---------------: | ---------------: | ---------------: |
 | Zipf, 1%             | 34.6 [32.7–34.9] | 27.3 [26.8–27.8] | 20.6 [20.5–22.1] |    32.7 [32.4–32.8] | 31.9 [31.7–32.2] | 22.8 [22.8–22.9] | 24.1 [23.8–26.0] |
 | Zipf, 10%            | 20.0 [19.3–20.1] | 16.0 [15.7–16.1] | 11.1 [11.1–11.2] |    19.9 [19.5–20.0] | 19.2 [19.0–19.4] | 13.1 [12.6–13.7] | 11.9 [11.8–13.0] |
@@ -157,7 +157,7 @@ is the geometric mean over all cases.
 
 **Bun 1.5.0, size limit**
 
-| Log, cache size      |       SieveCache |         LruCache |       TalonCache |        lru-cache |      caffeine-js |
+| Log, cache size ↑    |       SieveCache |         LruCache |       TalonCache |        lru-cache |      caffeine-js |
 | -------------------- | ---------------: | ---------------: | ---------------: | ---------------: | ---------------: |
 | Twitter 52, 10%      | 24.2 [23.8–26.2] | 22.5 [21.9–23.8] | 15.0 [14.8–16.7] | 19.6 [19.4–21.0] | 11.5 [11.1–11.9] |
 | Meta KV 1, 10%       | 21.3 [20.6–21.8] | 18.3 [17.8–18.8] | 14.9 [14.9–15.8] | 16.4 [16.1–17.1] | 12.3 [12.1–12.8] |
