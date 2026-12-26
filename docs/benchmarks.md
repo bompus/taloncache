@@ -229,6 +229,9 @@ memory in use after a garbage collection, minus that before the cache was made. 
 1,000,000 entries and hold 100. Median of three processes, which differed by 0.2 bytes per entry at most. The results are in
 [`bench/memory.json`](../bench/memory.json), and the versions are those of the speed test.
 
+No key was read in this test. Once entries are read, `TalonCache` also fills its second queue and needs 10 to 11 bytes
+more per entry at this limit (Node.js and Bun, 2026-12-26).
+
 ## The logs
 
 | Name                  | Source                                                                                                                              | License        |

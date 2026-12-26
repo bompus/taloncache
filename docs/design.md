@@ -12,7 +12,7 @@ reaches the end.
 The first version used **linked lists** instead: two arrays that held, for each slot, the next newer and the next older
 slot. Both versions make the same choices, so the hits are the same.
 
-Rings were chosen on 2026-12-24 because they took less time in every group of tests, for the same memory:
+Rings were chosen on 2026-12-24 because they took less time in every group of tests:
 
 | Time per request, linked lists = 100 ↓ | Rings, median [lowest–highest run] |
 | -------------------------------------- | ---------------------------------: |
@@ -32,6 +32,9 @@ Rings have costs too:
 - The bundle with only `TalonCache` is 1.7 kB instead of 1.4 kB (minified, gzip).
 - Removing an entry from the middle leaves a hole, so a full ring is copied without its holes. A test checks that
   deleting entries does not make a ring grow without end.
+- Once entries are read, the SIEVE queue fills, and the rings need more memory than the lists: 11 bytes more per entry with a
+  limit of 100,000, and 18 with 65,537, because the length of a ring doubles when it grows (Node.js and Bun, 2026-12-26).
+  While no entry is read, both need the same.
 
 ### When to look at this again
 
