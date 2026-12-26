@@ -27,7 +27,7 @@ bun run check
 - Write an algorithm from its paper or description. Do not copy or adapt another package's code, whatever its
   license, and name your sources in the pull request.
 - A claim about hits, speed or memory comes with the measurement and how to repeat it.
-- A change that users will notice gets a line under `Unreleased` in [CHANGELOG.md](CHANGELOG.md).
+- A change that users will notice since the last release gets a line under `Unreleased` in [CHANGELOG.md](CHANGELOG.md).
 - Never commit credentials, customer data, or the names or paths of private projects.
 
 The maintainer lands pull requests, and your commits keep you as their author.
