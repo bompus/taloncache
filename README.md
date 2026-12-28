@@ -65,6 +65,9 @@ It is an ES module with its own types, and has no dependencies. It needs Bun 1.4
 Then [make a first cache](docs/first-cache.md). If it does not do what you expect, see
 [Troubleshooting](docs/troubleshooting.md).
 
+If TalonCache is useful to you, please [star it on GitHub](https://github.com/bompus/taloncache). It helps other
+people find it.
+
 ## Which cache to use
 
 The table goes from most to fewest hits. A hit is a request that finds its value in the cache.
