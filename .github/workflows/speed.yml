@@ -4,7 +4,13 @@ name: Speed
 # x64 computers of GitHub do not let a program read the counters of the processor.
 on:
   pull_request:
-    paths: ["src/**", "scripts/count*", "tsconfig*.json", ".github/workflows/speed.yml"]
+    paths:
+      - "src/**"
+      - "scripts/count*"
+      - "package.json"
+      - "bun.lock"
+      - "tsconfig*.json"
+      - ".github/workflows/speed.yml"
   workflow_dispatch:
 
 permissions:

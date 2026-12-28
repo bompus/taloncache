@@ -48,8 +48,8 @@ const cores = (
   .slice(0, 8);
 
 const root = path.join(import.meta.dir, "..");
-const run = (command: readonly string[]): string => {
-  const child = Bun.spawnSync([...command], { cwd: root, stderr: "pipe" });
+const run = (command: readonly string[], cwd = root): string => {
+  const child = Bun.spawnSync([...command], { cwd, stderr: "pipe" });
   if (!child.success) {
     throw new Error(`${command.join(" ")}: ${child.stdout.toString()}${child.stderr.toString()}`);
   }
@@ -60,9 +60,9 @@ const tag = process.argv[2] ?? run(["git", "describe", "--tags", "--abbrev=0", "
 mkdirSync(path.join(root, "dist"), { recursive: true });
 const work = mkdtempSync(path.join(root, "dist", "count-"));
 
-const SOURCES = ["src", "package.json", "tsconfig.json", "tsconfig.build.json"];
+const SOURCES = ["src", "package.json", "bun.lock", "tsconfig.json", "tsconfig.build.json"];
 
-/** Builds a commit, or the working tree, in a folder of its own and with its own settings, which change the code too. */
+/** Builds a commit, or the working tree, in a folder of its own, as for npm: its own compiler, settings and script. */
 function build(name: string, commit?: string): string {
   const folder = path.join(work, name);
   mkdirSync(folder);
@@ -74,7 +74,8 @@ function build(name: string, commit?: string): string {
     run(["git", "archive", `--output=${folder}.tar`, commit, ...SOURCES]);
     run(["tar", "-xf", `${folder}.tar`, "-C", folder]);
   }
-  run([path.join(root, "node_modules/.bin/tsc"), "-p", path.join(folder, "tsconfig.build.json")]);
+  run([process.execPath, "install", "--frozen-lockfile", "--ignore-scripts"], folder);
+  run([process.execPath, "run", "build"], folder);
   const dist = path.join(folder, "dist");
   if (!existsSync(path.join(dist, "index.js"))) {
     throw new Error(`The build of ${commit ?? "the working tree"} has no index.js.`);
