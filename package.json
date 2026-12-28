@@ -50,6 +50,7 @@
   "scripts": {
     "check": "bun scripts/git-env.ts bun run check:steps",
     "check:steps": "bun fmt --no-script --check && oxlint --deny-warnings . && bun --check --tsconfig-override tsconfig.json && bun test",
+    "count": "bun scripts/count.ts",
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "prepack": "bun run build"
   },

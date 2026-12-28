@@ -19,6 +19,16 @@ bun run check
 3. `bun --check --tsconfig-override tsconfig.json`: the types.
 4. `bun test`: the tests. `bun test test/<name>.test.ts` runs one file.
 
+## Speed
+
+A pull request that changes `src/` also runs `bun run count` on GitHub. It counts the processor instructions of ten cases
+for each cache in Bun and Node.js, and fails when one needs over 3% more than in the last release. On Linux with `perf`, you
+can run it yourself in less than a minute.
+
+It sees only its own cases. When you make something else faster, add a case to `scripts/count-case.ts` and its number of
+turns to `scripts/count.ts`. Fewer instructions are mostly, but not always, less time, and the count says nothing about
+waiting for memory: a claim about speed still needs a [measured time](docs/benchmarks.md#how-speed-was-measured).
+
 ## Pull requests
 
 - Keep a change to one topic. A bug fix has a test that fails before the fix.
