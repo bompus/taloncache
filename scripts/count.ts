@@ -62,8 +62,8 @@ const work = mkdtempSync(path.join(root, "dist", "count-"));
 
 const SOURCES = ["src", "package.json", "bun.lock", "tsconfig.json", "tsconfig.build.json"];
 
-/** Builds a commit, or the working tree, in a folder of its own, as for npm: its own compiler, settings and script. */
-function build(name: string, commit?: string): string {
+/** Packs a commit, or the working tree, in a folder of its own, as for npm, and returns the dist/ of the package. */
+function pack(name: string, commit?: string): string {
   const folder = path.join(work, name);
   mkdirSync(folder);
   if (commit === undefined) {
@@ -75,10 +75,11 @@ function build(name: string, commit?: string): string {
     run(["tar", "-xf", `${folder}.tar`, "-C", folder]);
   }
   run([process.execPath, "install", "--frozen-lockfile", "--ignore-scripts"], folder);
-  run([process.execPath, "run", "build"], folder);
-  const dist = path.join(folder, "dist");
+  run([process.execPath, "pm", "pack", "--filename", "packed.tgz"], folder);
+  run(["tar", "-xf", "packed.tgz"], folder);
+  const dist = path.join(folder, "package", "dist");
   if (!existsSync(path.join(dist, "index.js"))) {
-    throw new Error(`The build of ${commit ?? "the working tree"} has no index.js.`);
+    throw new Error(`The package of ${commit ?? "the working tree"} has no index.js.`);
   }
   return dist;
 }
@@ -104,7 +105,7 @@ async function count(command: readonly string[], core: number): Promise<number> 
 }
 
 try {
-  const dists = { before: build("before", tag), now: build("now") };
+  const dists = { before: pack("before", tag), now: pack("now") };
   const cases = Object.entries(RUNTIMES).flatMap(([runtime, start]) =>
     CACHES.flatMap((cache) =>
       Object.entries(TURNS).map(([name, turns]) => ({
