@@ -11,7 +11,25 @@ const { version, private: isPrivate } = JSON.parse(await read("package.json")) a
   readonly private?: boolean;
 };
 const { source } = JSON.parse(await read("bench/speed.json")) as { readonly source: string };
-const tree = Bun.spawnSync(["git", "rev-parse", "HEAD:src"], { cwd: root });
+/** The code of a git tree without comments and spaces, which change no speed or size. */
+const codeOf = (tree: string): string => {
+  const git = (...args: string[]): string => {
+    const child = Bun.spawnSync(["git", ...args], { cwd: root });
+    if (!child.success) {
+      throw new Error(`git ${args.join(" ")}: ${child.stderr.toString()}`);
+    }
+    return child.stdout.toString();
+  };
+  const transpiler = new Bun.Transpiler({ loader: "ts", minifyWhitespace: true });
+  return git("ls-tree", "-r", "--format=%(objectname) %(path)", tree)
+    .trim()
+    .split("\n")
+    .map((line) => {
+      const [blob = "", file = ""] = line.split(" ");
+      return `${file}\n${transpiler.transformSync(git("cat-file", "blob", blob))}`;
+    })
+    .join("\n");
+};
 const newest = /^## .*$/m.exec(await read("CHANGELOG.md"))?.[0] ?? "";
 const readme = await read("README.md");
 
@@ -20,8 +38,8 @@ const problems = [
   isPrivate === true && 'package.json has "private": true.',
   !new RegExp(`^## ${RegExp.escape(version)} - \\d{4}-\\d{2}-\\d{2}$`).test(newest) &&
     `The newest entry of CHANGELOG.md is "${newest}", and not "## ${version} - <date>".`,
-  source !== tree.stdout.toString().trim() &&
-    "bench/speed.json was not measured with this src/. Measure again, or say why the speeds still hold and set `source`.",
+  codeOf(source) !== codeOf("HEAD:src") &&
+    "bench/speed.json was not measured with the code of this src/: measure again.",
   // npm shows the README too, and does not know where a relative address in `srcset` leads.
   /srcset="(?!https:)/.test(readme) && "README.md has a relative address in srcset.",
   readme.includes("not on npm yet") && "README.md says that the package is not on npm yet.",
