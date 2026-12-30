@@ -14,4 +14,6 @@ New to TalonCache? Do these two in order:
 ## Compare and understand
 
 - [Benchmarks](benchmarks.md): hits, speed and memory beside other caches, and how they were measured.
+- [Feature comparison](comparison.md): eviction policy, size limits, TTL, hooks and loaders beside five other npm
+  caches.
 - [Design notes](design.md): why the caches are built the way they are.

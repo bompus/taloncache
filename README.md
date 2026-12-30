@@ -15,9 +15,10 @@
 <p align="center">
   <a href="https://docs.bompus.com/taloncache/">Documentation</a>&nbsp;·
   <a href="#install">Install</a>&nbsp;·
+  <a href="docs/benchmarks.md">Benchmarks</a>&nbsp;·
+  <a href="docs/comparison.md">Feature comparison</a>&nbsp;·
   <a href="#which-cache-to-use">Choose a cache</a>&nbsp;·
-  <a href="docs/guide.md">Learn how to use it</a>&nbsp;·
-  <a href="docs/benchmarks.md">Compare hits, speed and memory</a>
+  <a href="docs/guide.md">Learn how to use it</a>
 </p>
 
 TalonCache keeps values in memory and removes some of them when a limit is reached: a number of entries, a total size, or
@@ -115,8 +116,8 @@ console.log(users.get(7)?.name, users.get(8)); // Ann undefined
 
 ## Documentation
 
-Read it on [docs.bompus.com](https://docs.bompus.com/taloncache/), with search, or here: the [overview](docs/README.md) lists every page: a first cache, the guide, troubleshooting, the benchmarks
-and the design notes.
+Read it on [docs.bompus.com](https://docs.bompus.com/taloncache/), with search, or here: the [overview](docs/README.md) lists every page: a first cache, the guide, troubleshooting, the benchmarks,
+the feature comparison and the design notes.
 
 ## Development
 
