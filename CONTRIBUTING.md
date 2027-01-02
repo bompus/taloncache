@@ -25,7 +25,7 @@ A pull request that changes `src/` or how it is built also runs `bun run count` 
 instructions of ten cases for each cache in Bun and Node.js, and fails when one needs over 3% more than in the last
 release. On Linux with `perf`, you can run it yourself in less than a minute.
 
-It sees only its own cases. When you make something else faster, add a case to `scripts/count-case.ts` and its number of
+It sees only its own cases. When you make something else faster, add a case to `scripts/count-cases.ts` and its number of
 turns to `scripts/count.ts`. Fewer instructions are mostly, but not always, less time, and the count says nothing about
 waiting for memory: a claim about speed still needs a [measured time](docs/benchmarks.md#how-speed-was-measured).
 

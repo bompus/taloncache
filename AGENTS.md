@@ -27,6 +27,9 @@ what the project does, under `### Added`, and a fix or a speed-up gets no entry.
 
 Publishing, tagging and announcing wait for the maintainer's go.
 
+`bench/metrics.json` lists what a release is compared on with the one before it: time, memory, sizes and the build, for
+each cache. Its commands run `bench/metric.ts`. A new cache or a new thing to measure gets its rows there.
+
 A release is one commit: the version in `package.json`, a dated `## <version> - <YYYY-MM-DD>` section in `CHANGELOG.md`
 in place of `Unreleased`, and a README whose figures and addresses are right. `bun scripts/check-release.ts v<version>`
 checks the version, the date, the addresses, and that `bench/speed.json` was measured with the code that ships: a release

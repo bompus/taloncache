@@ -1,0 +1,366 @@
+{
+  "install": "bun install --frozen-lockfile --ignore-scripts",
+  "build": {
+    "command": "bun run build",
+    "change": "src/talon.ts"
+  },
+  "rows": [
+    {
+      "name": "TalonCache, get, Bun",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed bun"
+    },
+    {
+      "name": "TalonCache, set a new value, Bun",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed bun"
+    },
+    {
+      "name": "TalonCache, set a new key in a full cache, Bun",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed bun"
+    },
+    {
+      "name": "TalonCache, requests, entry limit, Bun",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed bun"
+    },
+    {
+      "name": "TalonCache, requests, size limit, Bun",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed bun"
+    },
+    {
+      "name": "SieveCache, get, Bun",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed bun"
+    },
+    {
+      "name": "SieveCache, set a new value, Bun",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed bun"
+    },
+    {
+      "name": "SieveCache, set a new key in a full cache, Bun",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed bun"
+    },
+    {
+      "name": "SieveCache, requests, entry limit, Bun",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed bun"
+    },
+    {
+      "name": "SieveCache, requests, size limit, Bun",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed bun"
+    },
+    {
+      "name": "LruCache, get, Bun",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed bun"
+    },
+    {
+      "name": "LruCache, set a new value, Bun",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed bun"
+    },
+    {
+      "name": "LruCache, set a new key in a full cache, Bun",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed bun"
+    },
+    {
+      "name": "LruCache, requests, entry limit, Bun",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed bun"
+    },
+    {
+      "name": "LruCache, requests, size limit, Bun",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed bun"
+    },
+    {
+      "name": "TalonCache, get, Node",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed node"
+    },
+    {
+      "name": "TalonCache, set a new value, Node",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed node"
+    },
+    {
+      "name": "TalonCache, set a new key in a full cache, Node",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed node"
+    },
+    {
+      "name": "TalonCache, requests, entry limit, Node",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed node"
+    },
+    {
+      "name": "TalonCache, requests, size limit, Node",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed node"
+    },
+    {
+      "name": "SieveCache, get, Node",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed node"
+    },
+    {
+      "name": "SieveCache, set a new value, Node",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed node"
+    },
+    {
+      "name": "SieveCache, set a new key in a full cache, Node",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed node"
+    },
+    {
+      "name": "SieveCache, requests, entry limit, Node",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed node"
+    },
+    {
+      "name": "SieveCache, requests, size limit, Node",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed node"
+    },
+    {
+      "name": "LruCache, get, Node",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed node"
+    },
+    {
+      "name": "LruCache, set a new value, Node",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed node"
+    },
+    {
+      "name": "LruCache, set a new key in a full cache, Node",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed node"
+    },
+    {
+      "name": "LruCache, requests, entry limit, Node",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed node"
+    },
+    {
+      "name": "LruCache, requests, size limit, Node",
+      "kind": "time",
+      "unit": "million per second",
+      "better": "higher",
+      "command": "bun bench/metric.ts {dir} speed node"
+    },
+    {
+      "name": "TalonCache, for each of 100,000 entries, Bun",
+      "kind": "memory",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} memory bun"
+    },
+    {
+      "name": "TalonCache, nearly empty, limit of 1,000,000, Bun",
+      "kind": "memory",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} memory bun"
+    },
+    {
+      "name": "SieveCache, for each of 100,000 entries, Bun",
+      "kind": "memory",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} memory bun"
+    },
+    {
+      "name": "SieveCache, nearly empty, limit of 1,000,000, Bun",
+      "kind": "memory",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} memory bun"
+    },
+    {
+      "name": "LruCache, for each of 100,000 entries, Bun",
+      "kind": "memory",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} memory bun"
+    },
+    {
+      "name": "LruCache, nearly empty, limit of 1,000,000, Bun",
+      "kind": "memory",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} memory bun"
+    },
+    {
+      "name": "TalonCache, for each of 100,000 entries, Node",
+      "kind": "memory",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} memory node"
+    },
+    {
+      "name": "TalonCache, nearly empty, limit of 1,000,000, Node",
+      "kind": "memory",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} memory node"
+    },
+    {
+      "name": "SieveCache, for each of 100,000 entries, Node",
+      "kind": "memory",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} memory node"
+    },
+    {
+      "name": "SieveCache, nearly empty, limit of 1,000,000, Node",
+      "kind": "memory",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} memory node"
+    },
+    {
+      "name": "LruCache, for each of 100,000 entries, Node",
+      "kind": "memory",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} memory node"
+    },
+    {
+      "name": "LruCache, nearly empty, limit of 1,000,000, Node",
+      "kind": "memory",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} memory node"
+    },
+    {
+      "name": "bundle, all caches, minified",
+      "kind": "size",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} size"
+    },
+    {
+      "name": "bundle, all caches, minified and gzip",
+      "kind": "size",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} size"
+    },
+    {
+      "name": "bundle, TalonCache, minified",
+      "kind": "size",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} size"
+    },
+    {
+      "name": "bundle, TalonCache, minified and gzip",
+      "kind": "size",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} size"
+    },
+    {
+      "name": "bundle, SieveCache, minified",
+      "kind": "size",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} size"
+    },
+    {
+      "name": "bundle, SieveCache, minified and gzip",
+      "kind": "size",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} size"
+    },
+    {
+      "name": "bundle, LruCache, minified",
+      "kind": "size",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} size"
+    },
+    {
+      "name": "bundle, LruCache, minified and gzip",
+      "kind": "size",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} size"
+    },
+    {
+      "name": "JavaScript and types in the package",
+      "kind": "size",
+      "unit": "bytes",
+      "better": "lower",
+      "command": "bun bench/metric.ts {dir} size"
+    }
+  ]
+}
