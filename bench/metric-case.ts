@@ -46,15 +46,20 @@ async function speed(): Promise<Record<string, number>> {
 async function memory(): Promise<Record<string, number>> {
   const jsc = runtime === "Bun" ? await import("bun:jsc") : undefined;
   const inUse = async (): Promise<number> => {
-    // What a WeakRef holds stays until the running work is done.
-    await new Promise((resolve) => {
-      setTimeout(resolve, 1);
-    });
+    // More than once: Node counts the memory of a discarded typed array as free only after the next collection.
+    for (let turn = 0; turn < 3; turn++) {
+      await new Promise((resolve) => {
+        setTimeout(resolve, 1);
+      });
+      if (jsc === undefined) {
+        (globalThis as unknown as { gc: () => void }).gc();
+      } else {
+        Bun.gc(true);
+      }
+    }
     if (jsc !== undefined) {
-      Bun.gc(true);
       return jsc.heapStats().heapSize;
     }
-    (globalThis as unknown as { gc: () => void }).gc();
     const { heapUsed, external } = process.memoryUsage();
     return heapUsed + external;
   };
@@ -74,8 +79,8 @@ async function memory(): Promise<Record<string, number>> {
     }
     return bytes;
   };
-  // The code of a cache takes memory too, when it runs for the first times.
-  for (let turn = 0; turn < 3; turn++) {
+  // The code of a cache and of this function takes memory too, when it runs for the first times.
+  for (let turn = 0; turn < 40; turn++) {
     await taken(1_000_000, 100);
   }
   if (used !== keys.length) {
